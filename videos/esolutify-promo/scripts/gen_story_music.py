@@ -1226,7 +1226,69 @@ def showcase(total=16.0, lift_beat=14, end_beat=26, name="story-showcase.wav"):
     print("wrote", name)
 
 
+def kinetic(total=36.4, lift=11.5, brk=(15.0, 18.0), end=33.0, name="showcase-kinetic.wav"):
+    """The kinetic-type showcase reel: a dark, steady 120 bpm pulse. Brighter
+    with claps from `lift`, a hush (pad and a riser only) over the light
+    `brk` beat, the full groove back on its end, a crash and boom at `end`."""
+    bpm = 120
+    beat = 60 / bpm
+    bar = 4 * beat
+    s16 = beat / 4
+    g.RNG = np.random.default_rng(3601)
+    buf = np.zeros((2, int(total * SR)))
+    prog = [
+        (41, [53, 56, 60, 63], [65, 68, 72, 75]),  # Fm
+        (37, [49, 53, 56, 60], [61, 65, 68, 72]),  # Db
+        (44, [51, 56, 60, 63], [63, 68, 72, 75]),  # Ab
+        (39, [51, 55, 58, 63], [63, 67, 70, 75]),  # Eb
+    ]
+    inbrk = lambda t: brk[0] <= t < brk[1]
+    for b in range(int(np.ceil(total / bar))):
+        root, pad, arp = prog[b % 4]
+        t0 = b * bar
+        if t0 >= total:
+            break
+        if t0 < end:
+            place(buf, g.pad_chord(pad, bar + 0.4, bright=1000 + 1600 * min(1, t0 / end)), t0, 0.45)
+        for i in range(16):
+            at = t0 + i * s16
+            if at >= end or (inbrk(at) and i % 4):
+                continue
+            n = arp[[0, 2, 1, 3][i % 4]] + (12 if i % 8 == 6 else 0)
+            cut = 800 + (2600 if at >= lift else 1200 * at / lift)
+            place(buf, g.pluck(n, 0.2, cutoff=cut), at, 0.18 if not inbrk(at) else 0.1, pan=-0.35 + 0.7 * ((i * 3) % 5) / 4)
+        for k in range(4):
+            at = t0 + k * beat
+            if at >= end or inbrk(at):
+                continue
+            place(buf, g.kick(0.38, 140, 44, punch=0.8), at, 0.55 if at >= 0.6 else 0.3)
+            place(buf, g.hat(0.035), at + beat / 2, 0.45, pan=0.3)
+            if at >= lift:
+                if k in (1, 3):
+                    place(buf, g.clap(), at, 0.28, pan=0.05)
+                place(buf, g.hat(0.12, open_=True), at + beat / 2, 0.2, pan=-0.25)
+            for j in (0.5, 0.75):
+                place(buf, g.bass_note(root - 12, beat * 0.22, cutoff=600), at + j * beat, 0.5)
+    place(buf, g.riser(1.0) * 0.3, lift - 1.0, 0.5)
+    place(buf, g.crash(2.0), lift, 0.28)
+    place(buf, g.pad_chord([53, 56, 60, 65], brk[1] - brk[0] + 0.3, bright=3000), brk[0], 0.5)
+    place(buf, g.riser(brk[1] - brk[0]) * 0.35, brk[0], 0.5)
+    place(buf, g.crash(2.0), brk[1], 0.3)
+    place(buf, g.pad_chord([41, 53, 60, 65, 68], total - end, bright=2400), end, 1.3)
+    place(buf, g.crash(2.6), end, 0.32)
+    place(buf, boom(2.4), end, 0.55)
+    buf = reverb(buf, 0.22)
+    buf = hp(buf, 30)
+    buf = np.tanh(buf * 1.35) / np.tanh(1.35)
+    fade = int(0.8 * SR)
+    buf[:, -fade:] *= np.linspace(1, 0, fade)
+    write_wav(OUT / name, buf, -1.5)
+    print("wrote", name)
+
+
 PRESETS = {
+    # the kinetic-type showcase reel (6 demos, 36 s)
+    "kinetic": kinetic,
     "showcase": showcase,
     # the Downtown Dentists hand-scroll reel: 18 s, phone shot at 7 s, end card at 15 s
     "showcase-dd": lambda: showcase(18.0, 14, 30, "story-showcase-dd.wav"),

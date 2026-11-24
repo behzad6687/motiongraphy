@@ -49,6 +49,9 @@ const URLS = {
   infotouch: "https://esolutify.com/demo/infotouch/",
   ddold: "https://www.dentaldefendershouston.com/",
   ddnew: "https://esolutify.com/demo/dentaldefenders/",
+  maya: "https://esolutify.com/demo/maya/",
+  bridge: "https://esolutify.com/demo/bridge/",
+  rielbuildca: "https://rielbuild.ca/",
 };
 const url = process.env.URL ?? URLS[slug];
 const plan = JSON.parse(planJson);

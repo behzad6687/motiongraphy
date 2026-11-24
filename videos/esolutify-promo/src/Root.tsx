@@ -27,6 +27,11 @@ import {
   DemoReelDDThumb,
 } from "./portfolio/reels/DemoReelDD";
 import {
+  SHOWCASE_REEL_DURATION,
+  ShowcaseReel,
+  ShowcaseReelThumb,
+} from "./portfolio/reels/ShowcaseReel";
+import {
   DEMO_REEL_PC_DURATION,
   DemoReelPC,
   DemoReelPCThumb,
@@ -425,6 +430,22 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Thumb-DemoReel-dd"
           component={DemoReelDDThumb}
+          durationInFrames={1}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="ShowcaseReel"
+          component={ShowcaseReel}
+          durationInFrames={SHOWCASE_REEL_DURATION}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Thumb-ShowcaseReel"
+          component={ShowcaseReelThumb}
           durationInFrames={1}
           fps={30}
           width={1080}

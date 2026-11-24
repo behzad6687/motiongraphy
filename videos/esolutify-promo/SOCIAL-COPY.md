@@ -1116,6 +1116,56 @@ Open to businesses in [COUNTRIES], 18+. One entry per account. This giveaway is 
 
 **Alt text:** "A website demo reel for Downtown Dentists in Houston, made by eSolutify. A hand scrolls a laptop's trackpad on a bright wooden desk while the site's sunrise film over downtown plays down the page. Then, in a cozy room at dusk, a thumb scrolls the site on a phone while the monitor behind shows the desktop version moving through the same sections at the same time. The end card asks: Want a website like this? Comment the word below, as an Instagram comment types DEMO."
 
+## 20. Showcase reel: six demos, kinetic type (36s)
+
+**Video:** `renders/reels/esolutify-showcase-reel.mp4` (9:16, narrated, the on-screen type is the word-by-word subtitles; music `public/audio/showcase-kinetic.wav`, ducked under the voice)
+**Thumbnail / Reel cover:** `renders/reels/esolutify-showcase-reel-thumbnail.jpg`
+**Composition:** `src/portfolio/reels/ShowcaseReel.tsx` (`ShowcaseReel`, `Thumb-ShowcaseReel`)
+
+What it shows: modelled on the reference reel's format. Dark purple screen, a floating browser window, bold uppercase words landing as they're spoken. "Watch what happens when I scroll these pages", then one cut per site as it's named: Maya (an Indian restaurant), Dental Defenders (a kids' dentist), Riel Build (a home renovator), Ginco (aluminium), Bridge (a machinery broker), Infotouch (a tech company). Then a cover-flow of them all ("each one with motion, depth, and interaction"); a light beat, "and every one of them started as a FREE DEMO"; a demo card sent to the owner, who replies "Love it! Let's go live" ("we build it first, the owner only pays if they love it"); two rows of our other demos by kind of business ("the kind of website every business in your town needs, and almost NONE have one"); "At eSolutify" and a checklist that ticks: see your free demo, love it, go live; and the end card "Get your free demo", "Pay only if you love it".
+
+The voice says "Tap the link", so put the demo request form in the bio link before posting. Comment DEMO works too (same auto-reply DM as the other reels).
+
+**Caption, option A: 5 free demos**
+
+```
+Watch what happens when you scroll 👀
+
+Every one of these websites started as a free demo. We build it first. You only pay if you love it.
+
+This month we're building 5 free website demos for businesses that actually need a new site.
+
+▸ Tap the link in our bio (or comment DEMO)
+▸ Tell us about your business
+▸ We design your homepage as a live demo, free
+▸ Love it? We finish the build. Don't? You pay nothing
+
+#webdesign #smallbusiness #websitedesign #freedemo #esolutify
+```
+
+**Caption, option B: win a free website**
+
+```
+Every one of these started as a free demo. One of the next ones is free for good 👇
+
+GIVEAWAY: we're building one business a complete website, free.
+
+To enter:
+1. Like this post
+2. Comment DEMO
+3. Follow @esolutify
+
+We'll pick 1 winner at random from the comments on [DATE] and announce it in our Stories.
+
+The winner brings their own domain and hosting; we design and build the website.
+
+Open to businesses in [COUNTRIES], 18+. One entry per account. This giveaway is not sponsored, endorsed or administered by, or associated with, Instagram or Meta.
+
+#giveaway #webdesign #smallbusiness #freewebsite #esolutify
+```
+
+**Alt text:** "A fast-paced showcase reel by eSolutify on a dark purple background, with bold words appearing as the narrator speaks. A browser window scrolls through six website demos, cutting as each is named: an Indian restaurant, a kids' dentist, a home renovator, an aluminium maker, a machinery broker and a tech company. The sites then glide past in a 3D carousel. A bright screen reads: And every one of them started as a free demo. A demo card is sent to a restaurant owner, who replies: Love it! Let's go live. Two rows of website thumbnails for many kinds of local businesses slide by, then a checklist ticks off: see your free demo, love it, go live. The end card shows the eSolutify logo, a button reading Get your free demo, and the line Pay only if you love it."
+
 ## Posting order
 
 1. YouTube main promo first, so the Shorts can link to it as the related video.
