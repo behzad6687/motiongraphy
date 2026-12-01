@@ -1353,7 +1353,63 @@ def flame(total=26.1, dive=1.0, land=14.0, tear=18.9, table=20.0, end=22.07, nam
     print("wrote", name)
 
 
+
+def phone_ring(dur=1.6):
+    """One classic double ring (two short bursts of a 440/480 Hz blend)."""
+    t = t_axis(dur)
+    tone = (np.sin(2 * np.pi * 440 * t) + np.sin(2 * np.pi * 480 * t)) * 0.5
+    gate = ((t < 0.4) | ((t > 0.6) & (t < 1.0))).astype(float)
+    gate = np.convolve(gate, np.ones(200) / 200, "same")
+    return bp(tone * gate, 300, 3000) * 0.6
+
+
+def answer(total=26.0, dive=1.2, land=12.5, drop=17.0, chair=19.5, end=22.0, name="one-take-call.wav"):
+    """The AI-receptionist one-take: one ring, answered (a click and a warm
+    swell), a glassy pulse while she rides the voice wave, calendar ticks on
+    the grid, a falling sweep through the slot, a calm major resolve in the
+    chair, a boom on the end card."""
+    g.RNG = np.random.default_rng(942)
+    buf = np.zeros((2, int(total * SR)))
+    bpm = 100
+    beat = 60 / bpm
+    place(buf, phone_ring(1.1), 0.0, 0.35)
+    place(buf, knock(0.12), 0.95, 0.6)  # picked up on the first ring
+    place(buf, g.pad_chord([45, 52, 57, 61, 64], chair - 0.9, bright=1600), 0.9, 0.45)
+    arp = [69, 73, 76, 81, 76, 73]
+    t, i = dive, 0
+    while t < end:
+        if not (drop - 0.4 <= t < chair):
+            n = arp[i % len(arp)] + (2 if land <= t < drop else 0) + (12 if t >= chair else 0)
+            place(buf, bell(n, 1.0), t, 0.16 if t < chair else 0.12, pan=0.4 * np.sin(i * 1.7))
+        if dive <= t < drop - 0.4:
+            k = int(round((t - dive) / (beat / 2)))
+            if k % 2 == 0:
+                place(buf, g.kick(0.3, 120, 45, punch=0.6), t, 0.45)
+            place(buf, g.hat(0.03), t + beat / 4, 0.3, pan=0.3)
+        if land <= t < drop - 0.4:
+            place(buf, tick(i % 2 == 0), t, 0.35, pan=-0.3)
+        t += beat / 2
+        i += 1
+    place(buf, wind(1.6), dive - 0.3, 1.2)
+    place(buf, g.riser(1.0) * 0.3, land - 1.0, 0.5)
+    place(buf, boom(1.6), land, 0.3)
+    place(buf, g.sweep_lp(g.RNG.standard_normal(int((chair - drop) * SR)), 3000, 400) * 0.3, drop, 0.6)
+    place(buf, g.pad_chord([45, 57, 61, 64, 69, 73], total - chair, bright=2600), chair, 0.55)
+    place(buf, bell(81, 2.4), chair, 0.3)
+    place(buf, g.crash(2.6), end, 0.28)
+    place(buf, boom(2.4), end, 0.55)
+    buf = reverb(buf, 0.32)
+    buf = hp(buf, 30)
+    buf = np.tanh(buf * 1.3) / np.tanh(1.3)
+    fo = int(1.2 * SR)
+    buf[:, -fo:] *= np.linspace(1, 0, fo)
+    write_wav(OUT / name, buf, -1.5)
+    print("wrote", name)
+
+
 PRESETS = {
+    # the AI receptionist one-take (dive into the call)
+    "answer": answer,
     # the Maya one-take (dive into the website)
     "flame": flame,
     # the kinetic-type showcase reel (6 demos, 36 s)

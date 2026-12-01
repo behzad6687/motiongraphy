@@ -1168,7 +1168,7 @@ Open to businesses in [COUNTRIES], 18+. One entry per account. This giveaway is 
 
 ## 21. One-take: dive into the Maya website (26s)
 
-**Video:** `renders/reels/maya-one-take.mp4` (9:16, music only, `public/audio/one-take-maya.wav`)
+**Video:** `renders/reels/maya-one-take.mp4` (9:16, no voice; your "Harmonium Folk Melody" with timed sound effects: the splash, the slide, the rice, the crust tearing, the dining room and the sizzle; mix in `public/audio/one-take-maya-mix.wav`, `scripts/mix_one_take_maya.py`)
 **Thumbnail / Reel cover:** `renders/reels/maya-one-take-thumbnail.jpg`
 **Composition:** `src/portfolio/reels/OneTakeMaya.tsx` (`OneTake-maya`, `Thumb-OneTake-maya`)
 

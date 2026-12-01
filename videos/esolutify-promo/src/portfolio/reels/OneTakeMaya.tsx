@@ -19,7 +19,10 @@ import { clamp, theme } from "../../theme";
 // phone in the floor shows the site's hero; she dives into the butter chicken,
 // slides down a river of sauce, lands in a pot of dum biryani ("rice sealed
 // with the meat"), tears through the dough seal and sits down at a table as
-// the karahi arrives. Music only (scripts/gen_story_music.py flame).
+// the karahi arrives. Soundtrack: the client's "Harmonium Folk Melody"
+// (public/audio/harmonium-folk-melody.wav) with timed effects (splash, slide,
+// whoosh, rice, crust tear, dining room, sizzle, boom) mixed into
+// public/audio/one-take-maya-mix.wav.
 //   0–A        public/stories/one-take/maya-a.mp4 (Seedance, from maya-start.png)
 //   A–B        maya-b.mp4, started on maya-a's last frame, ending on the table
 //   LINE       the site's own line over the table
@@ -195,7 +198,7 @@ export const OneTakeMaya: React.FC = () => {
       <Clip src={`${SRC}/maya-b.mp4`} from={A} to={END + 8} />
       {frame >= LINE && frame < END ? <SiteLine /> : null}
       {frame >= END - 6 ? <EndCard /> : null}
-      <Audio src={staticFile("audio/one-take-maya.wav")} />
+      <Audio src={staticFile("audio/one-take-maya-mix.wav")} />
     </AbsoluteFill>
   );
 };
