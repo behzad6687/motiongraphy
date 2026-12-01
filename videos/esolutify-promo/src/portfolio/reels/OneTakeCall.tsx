@@ -28,17 +28,19 @@ import { clamp, theme } from "../../theme";
 // (public/audio/one-take-call-mix.wav, scripts/mix_one_take_call.py).
 
 const SRC = "stories/one-take";
-// [file, first source frame (24 fps), length in output frames]
+// [file, trimBefore (composition frames), length in output frames]
+// call-w3 opens on a stray close-up: its first 22 source frames are cut so it
+// starts on call-w2's last frame.
 const SEGS: [string, number, number][] = [
   ["call-a.mp4", 0, 135],
   ["call-w1.mp4", 0, 151],
   ["call-w2.mp4", 0, 181],
-  ["call-w3.mp4", 0, 151],
+  ["call-w3.mp4", 28, 123],
   ["call-w4.mp4", 0, 181],
 ];
 const STARTS = SEGS.reduce<number[]>((acc, [, , n], i) => [...acc, (acc[i] ?? 0) + n], [0]);
 const END = STARTS[SEGS.length];
-export const ONE_TAKE_CALL_DURATION = 974; // the song's length
+export const ONE_TAKE_CALL_DURATION = 930; // the song fades out with the end card
 
 const TEAL = "#5EEAD4";
 const VIOLET = "#B79CFF";
@@ -68,9 +70,9 @@ const LABELS: [number, number, number, string, string][] = [
   [50, 88, 0, "Someone still answers.", ""],
   [92, STARTS[1] - 4, 1, "On the first ring.", "Answered"],
   [STARTS[1] + 8, STARTS[2] - 4, 2, "In her language.", "Understood"],
-  [STARTS[2] + 8, STARTS[3] - 4, 3, "Into the calendar.", "Booked"],
-  [STARTS[3] + 8, STARTS[4] - 4, 4, "Confirmation texted.", "Sent"],
-  [STARTS[4] + 40, END - 2, 0, "In the chair by morning.", ""],
+  [STARTS[2] + 8, STARTS[3] + 30, 3, "Into the calendar.", "Booked"],
+  [STARTS[3] + 40, STARTS[4] - 4, 4, "Confirmation texted.", "Sent"],
+  [STARTS[4] + 80, END - 2, 0, "In the chair by morning.", ""],
 ];
 
 const Label: React.FC<{ l: (typeof LABELS)[number] }> = ({ l }) => {
@@ -86,7 +88,7 @@ const Label: React.FC<{ l: (typeof LABELS)[number] }> = ({ l }) => {
         position: "absolute",
         left: 50,
         right: 50,
-        top: 290,
+        top: from < 90 ? 170 : 290,
         textAlign: "center",
         opacity: o,
         filter: o < 1 ? `blur(${(1 - o) * 10}px)` : undefined,
@@ -99,12 +101,13 @@ const Label: React.FC<{ l: (typeof LABELS)[number] }> = ({ l }) => {
             display: "inline-flex",
             alignItems: "center",
             gap: 14,
-            padding: "10px 22px",
+            padding: "12px 28px",
             borderRadius: 99,
-            background: "rgba(5,8,12,0.55)",
-            border: `1.5px solid ${TEAL}66`,
+            background: "rgba(5,8,12,0.78)",
+            border: `2px solid ${TEAL}`,
             fontFamily: theme.fonts.mono,
-            fontSize: 24,
+            fontWeight: 600,
+            fontSize: 32,
             letterSpacing: "0.16em",
             textTransform: "uppercase",
             color: TEAL,

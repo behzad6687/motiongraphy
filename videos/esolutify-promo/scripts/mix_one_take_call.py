@@ -10,8 +10,8 @@ SR = 48000
 SFX, MUSIC, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 F = 1 / 30  # one video frame
 # scene starts (s), matching SEGS in src/portfolio/reels/OneTakeCall.tsx
-W1, W2, W3, W4, END = 135 * F, 286 * F, 467 * F, 618 * F, 799 * F
-TOTAL = 974 * F
+W1, W2, W3, W4, END = 135 * F, 286 * F, 467 * F, 590 * F, 771 * F
+TOTAL = 930 * F
 
 
 def load(path, rate=1.0):
@@ -49,7 +49,7 @@ def put(x, t, db):
 
 # the song, from the top (it ends with the video)
 m = load(MUSIC)[:, : mix.shape[1]]
-put(norm(fade(m, 0.0, 0.8), 0.9), 0, -4)
+put(norm(fade(m, 0.0, 1.8), 0.9), 0, -4)
 
 # 0–1.6 s: the phone rings once, then it's picked up (a click)
 put(fade(norm(seg(load(f"{SFX}/ring.mp3"), 0, 1.55)), 0.01, 0.08), 0.15, -8)
@@ -63,20 +63,20 @@ put(fade(norm(load(f"{SFX}/shimmer.mp3"))), W1 - 0.6, -7)
 put(fade(norm(load(f"{SFX}/shimmer.mp3", 1.12))), W1 + 2.4, -12)
 # W2: calendar pages, fluttering and building, then the 20th locks in (chime)
 p = load(f"{SFX}/paper.mp3")
-pp = np.concatenate([p, p], axis=1)[:, : int((W3 - W2 - 0.3) * SR)]
+pp = np.concatenate([p, p], axis=1)[:, : int((W3 - W2 + 0.8) * SR)]
 pp *= np.linspace(0.5, 1.0, pp.shape[1])
 put(fade(norm(pp), 0.3, 0.25), W2, -9)
-put(fade(norm(load(f"{SFX}/chime.mp3"))), W3 - 0.75, -6)
+put(fade(norm(load(f"{SFX}/chime.mp3"))), W3 + 0.75, -6)
 # W3: out into the sky (message sent), a pop on each bubble she lands on
-put(fade(norm(load(f"{SFX}/msg.mp3"))), W3 + 0.2, -7)
+put(fade(norm(load(f"{SFX}/msg.mp3"))), W3 + 1.35, -7)
 pop = load(f"{SFX}/pop.mp3")
 pops = [seg(pop, 0, 0.35), seg(pop, 0.68, 1.0), seg(pop, 1.28, 1.6)]
-for k, tt in enumerate((W3 + 1.4, W3 + 2.5, W3 + 3.6)):
+for k, tt in enumerate((W3 + 1.6, W3 + 2.6, W3 + 3.5)):
     put(fade(norm(pops[k % 3])), tt, -8)
 # W4: the last bubble pops and she drops into the chair; a soft whoosh down
-put(fade(norm(pops[0])), W4 + 0.3, -4)
-put(fade(norm(load(f"{SFX}/splash.mp3", 1.3)), 0.2, 0.8), W4 + 0.4, -18)
-put(fade(norm(load(f"{SFX}/msg.mp3", 0.9))), W4 + 4.0, -11)
+put(fade(norm(pops[0])), W4 + 1.9, -4)
+put(fade(norm(load(f"{SFX}/splash.mp3", 1.3)), 0.2, 0.8), W4 + 1.9, -18)
+put(fade(norm(load(f"{SFX}/msg.mp3", 0.9))), W4 + 3.4, -11)
 # END: the end card, the chime again and a soft low boom
 put(fade(norm(load(f"{SFX}/chime.mp3"))), END, -9)
 t = np.arange(int(2.4 * SR)) / SR

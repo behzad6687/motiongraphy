@@ -1214,20 +1214,20 @@ Open to businesses in [COUNTRIES], 18+. One entry per account. This giveaway is 
 
 **Alt text:** "One continuous shot. In a dim room lit by brass lanterns, a giant smartphone lies in the floor showing the Maya restaurant website, East Indian cooking, finished over flame. The butter chicken on the screen turns into real sauce, and a woman in black dives into it, slides down a winding river of orange curry and cream, and lands on a golden hill of biryani rice. She walks to a pot sealed with baked dough, tears through the crust, and sits down at a candlelit restaurant table as a waiter sets down a copper pot of butter chicken. Text: Pull up a chair, or order in. The end card reads: A website isn't something to look at. It's somewhere to go. eSolutify. Comment DEMO for a free one."
 
-## 22. One-take: the call that answers itself, AI receptionist (27s)
+## 22. One-take: the call that answers itself, AI receptionist (31s)
 
-**Video:** `renders/reels/ai-receptionist-one-take.mp4` (9:16, no voice; music `public/audio/one-take-call.wav`, `scripts/gen_story_music.py answer`: one ring, picked up)
+**Video:** `renders/reels/ai-receptionist-one-take.mp4` (9:16, no voice; your "Curious Motif" with timed sound effects: the ring and pick-up, the splash, the letters, the fluttering calendar, the booked chime, the message sent, a pop on each bubble; mix in `public/audio/one-take-call-mix.wav`, `scripts/mix_one_take_call.py`)
 **Thumbnail / Reel cover:** `renders/reels/ai-receptionist-one-take-thumbnail.jpg`
 **Composition:** `src/portfolio/reels/OneTakeCall.tsx` (`OneTake-call`, `Thumb-OneTake-call`)
 
-What it shows: the same one-take style as the Maya reel (section 21). At 9:42 pm she calls a dental clinic on a giant phone in her living-room floor; the call's sound wave rises out of the screen, she dives in and rides it through rings of sound, the wave sets her down on a giant calendar floor, the 20th lights up (booked), she drops through it and lands in the dentist's chair the next morning. "Booked at 9:42 pm. Answered on the first ring." End card: "Every call answered. Every slot filled." AI receptionist, 24/7, books your calendar; Call Sol, our AI receptionist: +1 365 360 3545. The clinic is generic, not a client.
+What it shows: one continuous shot through four different waves, one for each thing the receptionist does, each labelled. "9:42 pm. The clinic is closed." She calls on a giant phone in her floor; it rings once and is picked up: "Someone still answers." 01 Answered: she dives into the call's glowing sound wave ("On the first ring."). 02 Understood: it bursts into a wave of letters from many alphabets ("In her language."). 03 Booked: the letters become a tunnel of flying calendar pages that locks on the 20th ("Into the calendar."). 04 Sent: the 20th opens onto a sunrise sky and she hops across giant text-message bubbles ("Confirmation texted."). The last bubble pops and she lands in the dentist's chair ("In the chair by morning."). End card: "Every call answered. Every slot filled." AI receptionist, 24/7, any language, books your calendar; Call Sol, our AI receptionist: +1 365 360 3545. The clinic and the woman are generated, not a client.
 
 Point the link in bio at `esolutify.com/ai-voice-receptionist` and pin a comment: "Call it and try to stump it: +1 365 360 3545".
 
 **Caption, option A**
 
 ```
-9:42 pm. Your phone rings. Who answers? 📞
+9:42 pm. The clinic is closed. Someone still answers. 📞
 
 Most callers won't leave a voicemail. They just call the next name on the list.
 
@@ -1242,16 +1242,16 @@ Or try it on your business (link in bio) 🔗
 **Caption, option B (short)**
 
 ```
-She called at 9:42 pm. She was in the chair by morning. 🦷
+Clinic closed. Still booked. 🦷
 
-Every call answered. Every slot filled. That's an AI receptionist that books straight into your calendar, 24/7.
+Answered on the first ring. In her language. Into the calendar. Confirmation texted. In the chair by morning.
 
-Call Sol and try to stump it: +1 365 360 3545
+That's an AI receptionist, working while you sleep. Call Sol and try to stump it: +1 365 360 3545
 
 #aireceptionist #dentaloffice #smallbusiness #aivoiceagent #esolutify
 ```
 
-**Alt text:** "One continuous shot. At 9:42 pm in a dim living room, a woman crouches at the edge of a giant smartphone set into the floor; its screen shows a call to a dental clinic and a glowing teal and violet sound wave rising out of the glass. She dives into the wave and rides it through the dark among rings of light, until it sets her down on a huge glass floor laid out as a calendar. The square for the 20th lights up; she steps onto it, it opens, and she drops through into a bright dental clinic, landing in the chair as the dentist switches on the lamp. Text: Booked at 9:42 pm. Answered on the first ring. The end card reads: Every call answered. Every slot filled. AI receptionist, 24/7, books your calendar. eSolutify. Call Sol, our AI receptionist: +1 365 360 3545."
+**Alt text:** "One continuous shot through four glowing waves. At 9:42 pm, with the dental clinic closed, a woman calls it on a giant smartphone set into her living-room floor; it rings once and is answered, and its teal and violet sound wave rises out of the screen. Label: Someone still answers. She dives in and rides the wave (01 Answered: on the first ring). The wave bursts into thousands of golden letters from many alphabets and she swims through them (02 Understood: in her language). The letters turn into a spinning tunnel of calendar pages that she surfs until the page for the 20th glows and locks in (03 Booked: into the calendar). It opens onto a sunrise above the clouds where she hops across giant green and white text-message bubbles with check marks (04 Sent: confirmation texted). The last bubble pops and she lands in a dentist's chair as the dentist switches on the lamp: In the chair by morning. The end card reads: Every call answered. Every slot filled. AI receptionist, 24/7, any language, books your calendar. eSolutify. Call Sol, our AI receptionist: +1 365 360 3545."
 
 ## Posting order
 
