@@ -27,7 +27,6 @@ import { clamp, theme } from "../../theme";
 // never cuts. Soundtrack: the client's "Curious Motif" with timed effects
 // (public/audio/one-take-call-mix.wav, scripts/mix_one_take_call.py).
 
-const FPS = 30;
 const SRC = "stories/one-take";
 // [file, first source frame (24 fps), length in output frames]
 const SEGS: [string, number, number][] = [
