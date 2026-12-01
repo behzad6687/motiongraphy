@@ -1166,6 +1166,54 @@ Open to businesses in [COUNTRIES], 18+. One entry per account. This giveaway is 
 
 **Alt text:** "A fast-paced showcase reel by eSolutify on a dark purple background, with bold words appearing as the narrator speaks. A browser window scrolls through six website demos, cutting as each is named: an Indian restaurant, a kids' dentist, a home renovator, an aluminium maker, a machinery broker and a tech company. The sites then glide past in a 3D carousel. A bright screen reads: And every one of them started as a free demo. A demo card is sent to a restaurant owner, who replies: Love it! Let's go live. Two rows of website thumbnails for many kinds of local businesses slide by, then a checklist ticks off: see your free demo, love it, go live. The end card shows the eSolutify logo, a button reading Get your free demo, and the line Pay only if you love it."
 
+## 21. One-take: dive into the Maya website (26s)
+
+**Video:** `renders/reels/maya-one-take.mp4` (9:16, music only, `public/audio/one-take-maya.wav`)
+**Thumbnail / Reel cover:** `renders/reels/maya-one-take-thumbnail.jpg`
+**Composition:** `src/portfolio/reels/OneTakeMaya.tsx` (`OneTake-maya`, `Thumb-OneTake-maya`)
+
+What it shows: inspired by the "Beyond the Canvas" reel, one continuous shot. A giant phone set into a lantern-lit floor shows the Maya homepage ("East Indian cooking, finished over flame."); the butter chicken on screen turns into real sauce and a woman dives in, slides down a river of curry and cream with gold leaf, coriander and star anise, shoots out onto a hill of dum biryani, walks to the dough-sealed pot ("Rice sealed with the meat."), tears through the crust and sits down at a candlelit table as the karahi arrives. The site's own line comes up: "Pull up a chair, or order in." End card: "A website isn't something to look at. It's somewhere to go." and "Comment DEMO for a free one". Two Seedance clips (`public/stories/one-take/maya-a.mp4`, `maya-b.mp4`), the second started on the first one's last frame, so there's no visible cut.
+
+**Caption, option A: 5 free demos**
+
+```
+Don't look at it. Dive in. 🍛
+
+A website isn't something to look at. It's somewhere to go. This is the one we built for Maya, East Indian cooking in Calgary.
+
+We're building 5 free website demos this month, for businesses that actually need a new site.
+
+▸ Comment DEMO and we'll DM you
+▸ Tell us about your business
+▸ We design your homepage as a live demo, free
+▸ Love it? We finish the build. Don't? You pay nothing
+
+#webdesign #restaurantmarketing #smallbusiness #freedemo #esolutify
+```
+
+**Caption, option B: win a free website**
+
+```
+Don't look at it. Dive in. 🍛 Want one like this for free? 👇
+
+GIVEAWAY: we're building one business a complete website, free.
+
+To enter:
+1. Like this post
+2. Comment DEMO
+3. Follow @esolutify
+
+We'll pick 1 winner at random from the comments on [DATE] and announce it in our Stories.
+
+The winner brings their own domain and hosting; we design and build the website.
+
+Open to businesses in [COUNTRIES], 18+. One entry per account. This giveaway is not sponsored, endorsed or administered by, or associated with, Instagram or Meta.
+
+#giveaway #webdesign #smallbusiness #freewebsite #esolutify
+```
+
+**Alt text:** "One continuous shot. In a dim room lit by brass lanterns, a giant smartphone lies in the floor showing the Maya restaurant website, East Indian cooking, finished over flame. The butter chicken on the screen turns into real sauce, and a woman in black dives into it, slides down a winding river of orange curry and cream, and lands on a golden hill of biryani rice. She walks to a pot sealed with baked dough, tears through the crust, and sits down at a candlelit restaurant table as a waiter sets down a copper pot of butter chicken. Text: Pull up a chair, or order in. The end card reads: A website isn't something to look at. It's somewhere to go. eSolutify. Comment DEMO for a free one."
+
 ## Posting order
 
 1. YouTube main promo first, so the Shorts can link to it as the related video.

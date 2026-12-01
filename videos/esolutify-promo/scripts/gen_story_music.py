@@ -1286,7 +1286,76 @@ def kinetic(total=36.4, lift=11.5, brk=(15.0, 18.0), end=33.0, name="showcase-ki
     print("wrote", name)
 
 
+
+def tanpura(notes, dur):
+    """A drone: plucked strings re-struck in the classic slow cycle."""
+    out = np.zeros(int(dur * SR) + SR * 3)
+    t0, k = 0.0, 0
+    while t0 < dur:
+        n = notes[k % len(notes)]
+        sig = guitar(n, 2.8, bright=0.35)
+        a = int(t0 * SR)
+        out[a:a + len(sig)] += sig * 0.5
+        t0 += 0.7
+        k += 1
+    return lp(out[: int(dur * SR)], 3200)
+
+
+def flame(total=26.1, dive=1.0, land=14.0, tear=18.9, table=20.0, end=22.07, name="one-take-maya.wav"):
+    """The Maya one-take: a tanpura drone and sitar-ish plucks in D phrygian
+    dominant, a whoosh on the dive, tabla-ish hand drums through the slide, a
+    hush on the landing, a crack on the tear, warm and full at the table, a
+    boom on the end card."""
+    g.RNG = np.random.default_rng(2207)
+    buf = np.zeros((2, int(total * SR)))
+    bpm = 92
+    beat = 60 / bpm
+    scale = [62, 63, 66, 67, 69, 70, 72, 74]  # D Eb F# G A Bb C D
+    drone = tanpura([57, 62, 62, 50], total)
+    buf[0] += drone * 0.55
+    buf[1] += np.roll(drone, int(0.013 * SR)) * 0.55
+    place(buf, g.pad_chord([50, 57, 62, 66], total, bright=900), 0, 0.28)
+    # sitar-ish melody: sparse before the dive, running through the slide
+    phrase = [0, 2, 3, 4, 3, 2, 1, 0, 4, 5, 6, 7, 6, 4, 3, 2]
+    t, i = 0.3, 0
+    while t < end:
+        step = beat if (t < dive or land <= t < tear) else beat / 2
+        if not (land <= t < land + 1.2):
+            place(buf, guitar(scale[phrase[i % len(phrase)]] + (12 if t >= table else 0), 1.2, bright=0.55), t, 0.22, pan=0.25 * np.sin(i))
+        t += step
+        i += 1
+    # hand drums: from the dive to the landing, and again at the table
+    for a, b in ((dive, land), (table, end)):
+        t, k = a, 0
+        while t < b:
+            place(buf, low_drum(0.5), t, 0.5 if k % 4 == 0 else 0.0)
+            place(buf, knock(0.25), t + beat / 2, 0.32, pan=-0.2)
+            if k % 2:
+                place(buf, knock(0.2), t + 0.75 * beat, 0.22, pan=0.25)
+            t += beat
+            k += 1
+    place(buf, g.riser(1.2) * 0.3, dive - 1.0, 0.5)
+    place(buf, wind(1.6), dive - 0.2, 1.4)
+    place(buf, boom(2.0), land, 0.35)
+    place(buf, g.riser(tear - land - 0.6) * 0.25, land + 0.6, 0.5)
+    place(buf, g.crash(1.6), tear, 0.25)
+    place(buf, knock(0.35), tear, 0.8)
+    place(buf, g.pad_chord([50, 57, 62, 66, 69], total - table, bright=2200), table, 0.5)
+    place(buf, g.crash(2.6), end, 0.3)
+    place(buf, boom(2.4), end, 0.6)
+    buf = reverb(buf, 0.3)
+    buf = hp(buf, 30)
+    buf = np.tanh(buf * 1.3) / np.tanh(1.3)
+    fi, fo = int(0.3 * SR), int(1.2 * SR)
+    buf[:, :fi] *= np.linspace(0, 1, fi)
+    buf[:, -fo:] *= np.linspace(1, 0, fo)
+    write_wav(OUT / name, buf, -1.5)
+    print("wrote", name)
+
+
 PRESETS = {
+    # the Maya one-take (dive into the website)
+    "flame": flame,
     # the kinetic-type showcase reel (6 demos, 36 s)
     "kinetic": kinetic,
     "showcase": showcase,

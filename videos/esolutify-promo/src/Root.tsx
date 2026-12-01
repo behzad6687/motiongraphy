@@ -32,6 +32,11 @@ import {
   ShowcaseReelThumb,
 } from "./portfolio/reels/ShowcaseReel";
 import {
+  ONE_TAKE_MAYA_DURATION,
+  OneTakeMaya,
+  OneTakeMayaThumb,
+} from "./portfolio/reels/OneTakeMaya";
+import {
   DEMO_REEL_PC_DURATION,
   DemoReelPC,
   DemoReelPCThumb,
@@ -446,6 +451,22 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Thumb-ShowcaseReel"
           component={ShowcaseReelThumb}
+          durationInFrames={1}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="OneTake-maya"
+          component={OneTakeMaya}
+          durationInFrames={ONE_TAKE_MAYA_DURATION}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Thumb-OneTake-maya"
+          component={OneTakeMayaThumb}
           durationInFrames={1}
           fps={30}
           width={1080}
