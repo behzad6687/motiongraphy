@@ -1253,6 +1253,43 @@ That's an AI receptionist, working while you sleep. Call Sol and try to stump it
 
 **Alt text:** "One continuous shot through four glowing waves. At 9:42 pm, with the dental clinic closed, a woman calls it on a giant smartphone set into her living-room floor; it rings once and is answered, and its teal and violet sound wave rises out of the screen. Label: Someone still answers. She dives in and rides the wave (01 Answered: on the first ring). The wave bursts into thousands of golden letters from many alphabets and she swims through them (02 Understood: in her language). The letters turn into a spinning tunnel of calendar pages that she surfs until the page for the 20th glows and locks in (03 Booked: into the calendar). It opens onto a sunrise above the clouds where she hops across giant green and white text-message bubbles with check marks (04 Sent: confirmation texted). The last bubble pops and she lands in a dentist's chair as the dentist switches on the lamp: In the chair by morning. The end card reads: Every call answered. Every slot filled. AI receptionist, 24/7, any language, books your calendar. eSolutify. Call Sol, our AI receptionist: +1 365 360 3545."
 
+## 23. One-take: what's inside eSolutify, brand film (35s)
+
+**Video:** `renders/reels/esolutify-brand-one-take.mp4` (9:16, no voice; music `public/audio/one-take-brand.wav`, `scripts/gen_story_music.py inside`, with timed sound effects in `public/audio/one-take-brand-mix.wav`, `scripts/mix_one_take_brand.py`)
+**Thumbnail / Reel cover:** `renders/reels/esolutify-brand-one-take-thumbnail.jpg`
+**Composition:** `src/portfolio/reels/OneTakeBrand.tsx` (`OneTake-brand`, `Thumb-OneTake-brand`)
+
+What it shows: one continuous shot through one world per service, each labelled. "What's inside eSolutify?" She sprints at a giant glossy red "e" (the logo's speech-bubble mark) and dives through its glowing centre. 01 Websites: she runs up a staircase of floating website sections ("Websites people explore."). 02 AI receptionist & chat: the stairs dissolve into a tunnel of sound waves and chat bubbles ("Every call and chat answered."). 03 Local SEO: she bursts out over a sunset map and slides down a giant red map pin ("Found first on the map."). 04 Ads & social: she floats up among giant posts and red hearts ("Seen where people scroll."). 05 Apps: she lands on a phone-sized plaza of app icons and the star icon swings open like a door ("Right in their pocket."). She steps out at a sunny pool and lies back on a float as notifications pop from her phone ("Your business, running. You, off the clock."). End card: "Everything your business needs. In one place." Websites · AI receptionist · Chatbots · Local SEO · Ads · Social · Apps; eSolutify; "Free website demo, pay only if you love it"; Comment DEMO.
+
+**Caption, option A**
+
+```
+What's inside eSolutify? 👀
+
+Websites people want to explore. An AI receptionist and chatbots that answer every call and chat. Local SEO that gets you found first on the map. Ads and social where people scroll. Apps right in their pocket.
+
+Everything your business needs, in one place, so you can be off the clock.
+
+This month we're building 5 free website demos. Pay only if you love it.
+Comment DEMO and we'll DM you 👇
+
+#digitalagency #smallbusiness #webdesign #aiautomation #esolutify
+```
+
+**Caption, option B (short)**
+
+```
+One dive. Every service your business needs. 🔴
+
+Websites · AI receptionist · Chatbots · Local SEO · Ads · Social · Apps
+
+Comment DEMO for a free website demo. You only pay if you love it.
+
+#digitalagency #smallbusiness #marketingagency #aiautomation #esolutify
+```
+
+**Alt text:** "One continuous shot. At night a woman sprints across a glossy plaza toward a giant red 3D letter e inside a speech bubble, the eSolutify logo, and dives through its glowing centre. She runs up a staircase of floating website sections (Websites people explore), glides through a tunnel of glowing sound waves and chat bubbles (Every call and chat answered), bursts out over a sunset city map and slides down a giant red map pin (Found first on the map), floats up among giant social media posts and red hearts (Seen where people scroll), lands on a huge phone screen where a star app icon opens like a door (Right in their pocket), and steps out at a sunny resort pool, relaxing on a float as notifications pop from her phone (Your business, running. You, off the clock). The end card reads: Everything your business needs. In one place. Websites, AI receptionist, chatbots, local SEO, ads, social, apps. eSolutify. Free website demo, pay only if you love it. Comment DEMO."
+
 ## Posting order
 
 1. YouTube main promo first, so the Shorts can link to it as the related video.

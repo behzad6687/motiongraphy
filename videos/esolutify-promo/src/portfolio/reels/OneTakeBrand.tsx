@@ -75,14 +75,16 @@ const Clips: React.FC = () => {
 };
 
 // on-screen labels: [from, to, step (0 = none), big line, small line]
+// each label comes in when its world appears in the clip (W), not on the join
+const W = [125, STARTS[1] + 75, STARTS[2] + 45, STARTS[3] + 40, STARTS[4] + 55, STARTS[5] + 60];
 const LABELS: [number, number, number, string, string][] = [
   [6, 66, 0, "What's inside", "eSolutify?"],
-  [125, STARTS[1] - 4, 1, "Websites people explore.", "Websites"],
-  [STARTS[1] + 10, STARTS[2] - 4, 2, "Every call and chat answered.", "AI receptionist & chat"],
-  [STARTS[2] + 10, STARTS[3] - 4, 3, "Found first on the map.", "Local SEO"],
-  [STARTS[3] + 10, STARTS[4] - 4, 4, "Seen where people scroll.", "Ads & social"],
-  [STARTS[4] + 10, STARTS[5] + 40, 5, "Right in their pocket.", "Apps"],
-  [STARTS[5] + 70, END - 2, 0, "Your business, running.", "You, off the clock."],
+  [W[0], W[1] - 6, 1, "Websites people explore.", "Websites"],
+  [W[1], W[2] - 6, 2, "Every call and chat answered.", "AI receptionist & chat"],
+  [W[2], W[3] - 6, 3, "Found first on the map.", "Local SEO"],
+  [W[3], W[4] - 6, 4, "Seen where people scroll.", "Ads & social"],
+  [W[4], W[5] - 6, 5, "Right in their pocket.", "Apps"],
+  [W[5] + 10, END - 2, 0, "Your business, running.", "You, off the clock."],
 ];
 
 const Label: React.FC<{ l: (typeof LABELS)[number] }> = ({ l }) => {
@@ -146,9 +148,9 @@ const Label: React.FC<{ l: (typeof LABELS)[number] }> = ({ l }) => {
             marginTop: 10,
             fontFamily: theme.fonts.display,
             fontWeight: 700,
-            fontSize: 60,
-            color: TEAL,
-            textShadow: "0 4px 24px rgba(0,0,0,0.8)",
+            fontSize: 64,
+            color: "#FFE3DE",
+            textShadow: "0 4px 24px rgba(0,0,0,0.9), 0 0 3px rgba(0,0,0,0.8)",
           }}
         >
           {small}

@@ -59,7 +59,7 @@ put(fade(norm(load(f"{SFX}/portal.mp3")), 0.05, 1.0), DIVE - 1.1, -5)
 put(fade(norm(seg(load(f"{SFX}/steps.mp3"), 5.0, 7.6)), 0.1, 0.4), DIVE + 1.4, -13)
 # 02: the call and chat tunnel, a bubble or a text ping every ~0.7 s
 bub, txt = load(f"{SFX}/bubble.mp3"), load(f"{SFX}/text.mp3")
-for k, t in enumerate(np.arange(C2 + 0.5, C3 - 0.6, 0.7)):
+for k, t in enumerate(np.arange(C2 + 2.3, C3 + 0.6, 0.6)):
     put(fade(norm(bub if k % 2 == 0 else txt)), t, -9 if k % 2 == 0 else -12)
 # 03: down the map pin
 put(fade(norm(load(f"{SFX}/slide.mp3"))), C3 + 3.3, -5)
