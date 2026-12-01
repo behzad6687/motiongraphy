@@ -1255,7 +1255,7 @@ That's an AI receptionist, working while you sleep. Call Sol and try to stump it
 
 ## 23. One-take: what's inside eSolutify, brand film (35s)
 
-**Video:** `renders/reels/esolutify-brand-one-take.mp4` (9:16, no voice; music `public/audio/one-take-brand.wav`, `scripts/gen_story_music.py inside`, with timed sound effects in `public/audio/one-take-brand-mix.wav`, `scripts/mix_one_take_brand.py`)
+**Video:** `renders/reels/esolutify-brand-one-take.mp4` (9:16, no voice; your "The Final Clue", eased to the video's length so its pickup lands on the dive and its breaks on the new worlds, with timed sound effects; mix in `public/audio/one-take-brand-mix.wav`, `scripts/mix_one_take_brand.py`)
 **Thumbnail / Reel cover:** `renders/reels/esolutify-brand-one-take-thumbnail.jpg`
 **Composition:** `src/portfolio/reels/OneTakeBrand.tsx` (`OneTake-brand`, `Thumb-OneTake-brand`)
 

@@ -1,5 +1,8 @@
-# Usage: python3 scripts/mix_one_take_brand.py <sfx dir> public/audio/one-take-brand.wav public/audio/one-take-brand-mix.wav
-# The eSolutify brand one-take soundtrack: the "inside" music preset plus timed
+# Usage: python3 scripts/mix_one_take_brand.py <sfx dir> public/audio/the-final-clue-brand.wav public/audio/one-take-brand-mix.wav
+# The eSolutify brand one-take soundtrack: the client's "The Final Clue",
+# eased to the video's length (ffmpeg -af "atempo=0.8604,atrim=start=0.45"
+# on public/audio/the-final-clue.wav: its pickup lands on the dive at 3 s and
+# its breaks on the chat tunnel, the hearts and the pool), plus timed
 # effects. <sfx dir> holds the Epidemic Sound effects downloaded for this video
 # (via Higgsfield): steps, portal, bubble, text, slide, pops, glimmer, pool (.mp3).
 # Downloads are per video, so they are not committed.
@@ -50,7 +53,8 @@ def put(x, t, db):
         mix[:, a:b] += x[:, : b - a] * 10 ** (db / 20)
 
 
-put(norm(load(MUSIC)[:, : mix.shape[1]], 0.9), 0, -3)
+m = load(MUSIC)[:, : mix.shape[1]]
+put(norm(fade(m, 0.0, 1.0), 0.9), 0, -3)
 
 # the sprint across the plaza, then through the e (portal)
 put(fade(norm(seg(load(f"{SFX}/steps.mp3"), 0.4, 2.9)), 0.05, 0.3), 0.0, -9)
@@ -74,6 +78,12 @@ put(fade(norm(load(f"{SFX}/glimmer.mp3")), 0.02, 0.6), C5 + 2.9, -8)
 put(fade(norm(seg(load(f"{SFX}/pool.mp3"), 30, 30 + (TOTAL - C6 + 0.5))), 0.8, 2.0), C6, -14)
 for t in (C6 + 2.4, C6 + 3.2, C6 + 4.0):
     put(fade(norm(txt)), t, -12)
+
+# the end card: a soft low boom
+t = np.arange(int(2.4 * SR)) / SR
+f = 34 + 60 * np.exp(-t / 0.12)
+boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.8)
+put(np.vstack([boom, boom]) * 0.9, END, -9)
 
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)
 mix = mix / np.abs(mix).max() * 10 ** (-3.0 / 20)

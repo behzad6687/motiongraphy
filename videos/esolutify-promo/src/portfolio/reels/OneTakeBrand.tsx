@@ -24,7 +24,7 @@ import { clamp, theme } from "../../theme";
 //   posts + hearts   04 Ads & social                        brand-c5.mp4
 //   app icons        05 Apps                                brand-c6.mp4 (ends at the pool)
 // Each clip is Seedance, chained start/end on shared keyframes, so the take
-// never cuts. Music: scripts/gen_story_music.py inside, with timed effects
+// never cuts. Soundtrack: the client's "The Final Clue" with timed effects
 // (public/audio/one-take-brand-mix.wav, scripts/mix_one_take_brand.py).
 
 const SRC = "stories/one-take";
