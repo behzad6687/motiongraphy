@@ -1214,6 +1214,45 @@ Open to businesses in [COUNTRIES], 18+. One entry per account. This giveaway is 
 
 **Alt text:** "One continuous shot. In a dim room lit by brass lanterns, a giant smartphone lies in the floor showing the Maya restaurant website, East Indian cooking, finished over flame. The butter chicken on the screen turns into real sauce, and a woman in black dives into it, slides down a winding river of orange curry and cream, and lands on a golden hill of biryani rice. She walks to a pot sealed with baked dough, tears through the crust, and sits down at a candlelit restaurant table as a waiter sets down a copper pot of butter chicken. Text: Pull up a chair, or order in. The end card reads: A website isn't something to look at. It's somewhere to go. eSolutify. Comment DEMO for a free one."
 
+## 22. One-take: the call that answers itself, AI receptionist (27s)
+
+**Video:** `renders/reels/ai-receptionist-one-take.mp4` (9:16, no voice; music `public/audio/one-take-call.wav`, `scripts/gen_story_music.py answer`: one ring, picked up)
+**Thumbnail / Reel cover:** `renders/reels/ai-receptionist-one-take-thumbnail.jpg`
+**Composition:** `src/portfolio/reels/OneTakeCall.tsx` (`OneTake-call`, `Thumb-OneTake-call`)
+
+What it shows: the same one-take style as the Maya reel (section 21). At 9:42 pm she calls a dental clinic on a giant phone in her living-room floor; the call's sound wave rises out of the screen, she dives in and rides it through rings of sound, the wave sets her down on a giant calendar floor, the 20th lights up (booked), she drops through it and lands in the dentist's chair the next morning. "Booked at 9:42 pm. Answered on the first ring." End card: "Every call answered. Every slot filled." AI receptionist, 24/7, books your calendar; Call Sol, our AI receptionist: +1 365 360 3545. The clinic is generic, not a client.
+
+Point the link in bio at `esolutify.com/ai-voice-receptionist` and pin a comment: "Call it and try to stump it: +1 365 360 3545".
+
+**Caption, option A**
+
+```
+9:42 pm. Your phone rings. Who answers? 📞
+
+Most callers won't leave a voicemail. They just call the next name on the list.
+
+Our AI receptionist answers on the first ring, 24/7, in the caller's language. It books the appointment into your calendar, texts the confirmation and sends you the summary.
+
+Don't believe it? Call Sol, our own AI receptionist: +1 365 360 3545
+Or try it on your business (link in bio) 🔗
+
+#aireceptionist #smallbusiness #dentalmarketing #missedcalls #esolutify
+```
+
+**Caption, option B (short)**
+
+```
+She called at 9:42 pm. She was in the chair by morning. 🦷
+
+Every call answered. Every slot filled. That's an AI receptionist that books straight into your calendar, 24/7.
+
+Call Sol and try to stump it: +1 365 360 3545
+
+#aireceptionist #dentaloffice #smallbusiness #aivoiceagent #esolutify
+```
+
+**Alt text:** "One continuous shot. At 9:42 pm in a dim living room, a woman crouches at the edge of a giant smartphone set into the floor; its screen shows a call to a dental clinic and a glowing teal and violet sound wave rising out of the glass. She dives into the wave and rides it through the dark among rings of light, until it sets her down on a huge glass floor laid out as a calendar. The square for the 20th lights up; she steps onto it, it opens, and she drops through into a bright dental clinic, landing in the chair as the dentist switches on the lamp. Text: Booked at 9:42 pm. Answered on the first ring. The end card reads: Every call answered. Every slot filled. AI receptionist, 24/7, books your calendar. eSolutify. Call Sol, our AI receptionist: +1 365 360 3545."
+
 ## Posting order
 
 1. YouTube main promo first, so the Shorts can link to it as the related video.

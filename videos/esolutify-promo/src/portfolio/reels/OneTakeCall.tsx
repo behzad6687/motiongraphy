@@ -166,8 +166,10 @@ export const OneTakeCallThumb: React.FC = () => (
       }}
     />
     <div style={{ position: "absolute", left: 60, right: 60, top: 300, textAlign: "center", fontFamily: theme.fonts.display, fontWeight: 800, letterSpacing: "-0.02em" }}>
-      <div style={{ fontSize: 92, lineHeight: 1.02, color: "#fff", textShadow: "0 4px 30px rgba(0,0,0,0.6)" }}>
-        9:42 pm. Who answers?
+      <div style={{ fontSize: 108, lineHeight: 1.02, color: "#fff", textShadow: "0 4px 30px rgba(0,0,0,0.6)" }}>
+        9:42 pm.
+        <br />
+        <span style={{ color: TEAL }}>Who answers?</span>
       </div>
     </div>
   </AbsoluteFill>

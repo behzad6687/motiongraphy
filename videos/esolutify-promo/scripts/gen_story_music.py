@@ -1363,7 +1363,7 @@ def phone_ring(dur=1.6):
     return bp(tone * gate, 300, 3000) * 0.6
 
 
-def answer(total=26.0, dive=1.2, land=12.5, drop=17.0, chair=19.5, end=22.0, name="one-take-call.wav"):
+def answer(total=26.6, dive=3.0, land=14.0, book=17.0, drop=19.0, chair=20.0, end=22.07, name="one-take-call.wav"):
     """The AI-receptionist one-take: one ring, answered (a click and a warm
     swell), a glassy pulse while she rides the voice wave, calendar ticks on
     the grid, a falling sweep through the slot, a calm major resolve in the
@@ -1396,6 +1396,8 @@ def answer(total=26.0, dive=1.2, land=12.5, drop=17.0, chair=19.5, end=22.0, nam
     place(buf, g.sweep_lp(g.RNG.standard_normal(int((chair - drop) * SR)), 3000, 400) * 0.3, drop, 0.6)
     place(buf, g.pad_chord([45, 57, 61, 64, 69, 73], total - chair, bright=2600), chair, 0.55)
     place(buf, bell(81, 2.4), chair, 0.3)
+    place(buf, bell(88, 1.6), book, 0.3)  # the slot lights up: booked
+    place(buf, bell(93, 1.4), book + 0.12, 0.22)
     place(buf, g.crash(2.6), end, 0.28)
     place(buf, boom(2.4), end, 0.55)
     buf = reverb(buf, 0.32)
