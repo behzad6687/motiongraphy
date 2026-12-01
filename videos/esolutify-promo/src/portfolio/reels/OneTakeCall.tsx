@@ -14,73 +14,147 @@ import {
 import { ease } from "../../reel/kit";
 import { clamp, theme } from "../../theme";
 
-// "The call that answers itself": a one-take for the AI voice receptionist,
-// in the style of the Maya one-take. At 9:42 pm she calls a dental clinic on a
-// giant phone in the floor; the call's sound wave rises out of the screen, she
-// dives in and rides it, lands on a giant calendar, drops through the slot
-// that lights up for her, and lands in the dentist's chair the next morning.
-// Music only (scripts/gen_story_music.py answer: one ring, picked up).
-//   0–A     public/stories/one-take/call-a.mp4 (Seedance, from call-start.png)
-//   A–B     call-b.mp4, started on call-a's last frame, ending in the chair
-//   LINE    "Booked at 9:42 pm. Answered on the first ring."
-//   END     end card: "Every call answered. Every slot filled." + Sol's number
+// "The call that answers itself" (v2): a one-take for the AI voice
+// receptionist. At 9:42 pm, with the clinic closed, she calls; someone still
+// answers. She dives into the call and goes through a different wave for each
+// thing the receptionist does, each one labelled:
+//   sound wave       answered on the first ring          call-a.mp4 (0–4.5 s)
+//   letters          in her language                     call-w1.mp4
+//   calendar pages   booked into the calendar (the 20th) call-w2.mp4
+//   chat bubbles     confirmation texted                 call-w3.mp4
+//   the chair        in the chair by morning             call-w4.mp4
+// Each clip is Seedance, chained start/end on shared keyframes, so the take
+// never cuts. Soundtrack: the client's "Curious Motif" with timed effects
+// (public/audio/one-take-call-mix.wav, scripts/mix_one_take_call.py).
 
-const A = 301; // call-a: 241 frames at 24 fps
-const B = A + 361; // call-b: 289 frames at 24 fps
-const LINE = 603;
-const END = B;
-export const ONE_TAKE_CALL_DURATION = END + 135;
-
+const FPS = 30;
 const SRC = "stories/one-take";
+// [file, first source frame (24 fps), length in output frames]
+const SEGS: [string, number, number][] = [
+  ["call-a.mp4", 0, 135],
+  ["call-w1.mp4", 0, 151],
+  ["call-w2.mp4", 0, 181],
+  ["call-w3.mp4", 0, 151],
+  ["call-w4.mp4", 0, 181],
+];
+const STARTS = SEGS.reduce<number[]>((acc, [, , n], i) => [...acc, (acc[i] ?? 0) + n], [0]);
+const END = STARTS[SEGS.length];
+export const ONE_TAKE_CALL_DURATION = 974; // the song's length
+
 const TEAL = "#5EEAD4";
 const VIOLET = "#B79CFF";
 
-const Clip: React.FC<{ src: string; from: number; to: number }> = ({ src, from, to }) => {
+const Clips: React.FC = () => {
   const frame = useCurrentFrame();
-  if (frame < from || frame >= to) return null;
+  const i = STARTS.findIndex((s, k) => k < SEGS.length && frame >= s && frame < STARTS[k + 1]);
+  if (i < 0) return null;
+  const [file, trim] = SEGS[i];
   return (
     <AbsoluteFill>
-      <Sequence from={from} layout="none">
-        <OffthreadVideo src={staticFile(src)} muted style={{ width: 1080, height: 1920, objectFit: "cover" }} />
+      <Sequence from={STARTS[i]} layout="none" key={i}>
+        <OffthreadVideo
+          src={staticFile(`${SRC}/${file}`)}
+          trimBefore={trim}
+          muted
+          style={{ width: 1080, height: 1920, objectFit: "cover" }}
+        />
       </Sequence>
     </AbsoluteFill>
   );
 };
 
-const Line: React.FC = () => {
+// on-screen labels: [from, to, step (0 = none), big line, small line]
+const LABELS: [number, number, number, string, string][] = [
+  [6, 48, 0, "9:42 pm.", "The clinic is closed."],
+  [50, 88, 0, "Someone still answers.", ""],
+  [92, STARTS[1] - 4, 1, "On the first ring.", "Answered"],
+  [STARTS[1] + 8, STARTS[2] - 4, 2, "In her language.", "Understood"],
+  [STARTS[2] + 8, STARTS[3] - 4, 3, "Into the calendar.", "Booked"],
+  [STARTS[3] + 8, STARTS[4] - 4, 4, "Confirmation texted.", "Sent"],
+  [STARTS[4] + 40, END - 2, 0, "In the chair by morning.", ""],
+];
+
+const Label: React.FC<{ l: (typeof LABELS)[number] }> = ({ l }) => {
   const frame = useCurrentFrame();
-  const a = ease(frame, LINE, LINE + 16);
-  const b = ease(frame, LINE + 16, LINE + 32);
-  const out = ease(frame, END - 8, END);
+  const [from, to, step, big, small] = l;
+  if (frame < from - 2 || frame > to + 8) return null;
+  const a = ease(frame, from, from + 10);
+  const out = ease(frame, to, to + 8, theme.ease.in);
+  const o = a * (1 - out);
   return (
-    <AbsoluteFill style={{ opacity: 1 - out }}>
-      <AbsoluteFill
-        style={{
-          background: "linear-gradient(180deg, rgba(4,10,14,0.78) 0%, rgba(4,10,14,0.4) 22%, transparent 36%)",
-          opacity: a,
-        }}
-      />
+    <div
+      style={{
+        position: "absolute",
+        left: 50,
+        right: 50,
+        top: 290,
+        textAlign: "center",
+        opacity: o,
+        filter: o < 1 ? `blur(${(1 - o) * 10}px)` : undefined,
+        translate: `0px ${(1 - a) * 22 - out * 16}px`,
+      }}
+    >
+      {step ? (
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 14,
+            padding: "10px 22px",
+            borderRadius: 99,
+            background: "rgba(5,8,12,0.55)",
+            border: `1.5px solid ${TEAL}66`,
+            fontFamily: theme.fonts.mono,
+            fontSize: 24,
+            letterSpacing: "0.16em",
+            textTransform: "uppercase",
+            color: TEAL,
+            marginBottom: 18,
+          }}
+        >
+          <span style={{ color: "#fff" }}>0{step}/04</span> {small}
+        </div>
+      ) : null}
       <div
         style={{
-          position: "absolute",
-          left: 60,
-          right: 60,
-          top: 300,
-          textAlign: "center",
           fontFamily: theme.fonts.display,
           fontWeight: 800,
+          fontSize: step ? 84 : 96,
+          lineHeight: 1.02,
           letterSpacing: "-0.02em",
-          textShadow: "0 4px 30px rgba(0,0,0,0.6)",
+          color: "#fff",
+          textShadow: "0 4px 30px rgba(0,0,0,0.75), 0 0 2px rgba(0,0,0,0.6)",
         }}
       >
-        <div style={{ fontSize: 84, lineHeight: 1.05, color: "#fff", opacity: a, translate: `0px ${(1 - a) * 24}px` }}>
-          Booked at 9:42 pm.
-        </div>
-        <div style={{ marginTop: 10, fontSize: 56, lineHeight: 1.1, color: TEAL, opacity: b, translate: `0px ${(1 - b) * 24}px` }}>
-          Answered on the first ring.
-        </div>
+        {big}
       </div>
-    </AbsoluteFill>
+      {!step && small ? (
+        <div
+          style={{
+            marginTop: 10,
+            fontFamily: theme.fonts.display,
+            fontWeight: 700,
+            fontSize: 60,
+            color: TEAL,
+            textShadow: "0 4px 24px rgba(0,0,0,0.8)",
+          }}
+        >
+          {small}
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
+const TopShade: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill
+      style={{
+        background: "linear-gradient(180deg, rgba(3,6,10,0.6) 0%, rgba(3,6,10,0.25) 20%, transparent 32%)",
+        opacity: frame < END ? 1 : 0,
+      }}
+    />
   );
 };
 
@@ -98,7 +172,7 @@ const EndCard: React.FC = () => {
         opacity: ease(frame, END - 6, END + 8),
       }}
     >
-      <div style={{ position: "absolute", left: 60, right: 60, top: 400, textAlign: "center", fontFamily: theme.fonts.display, fontWeight: 800, letterSpacing: "-0.02em" }}>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 380, textAlign: "center", fontFamily: theme.fonts.display, fontWeight: 800, letterSpacing: "-0.02em" }}>
         <div style={{ fontSize: 96, lineHeight: 1.02, color: "#fff", ...up(0) }}>Every call answered.</div>
         <div
           style={{
@@ -114,14 +188,16 @@ const EndCard: React.FC = () => {
         >
           Every slot filled.
         </div>
-        <div style={{ marginTop: 34, fontFamily: theme.fonts.mono, fontSize: 26, letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(255,255,255,0.7)", ...up(28) }}>
-          AI receptionist · 24/7 · books your calendar
+        <div style={{ marginTop: 34, fontFamily: theme.fonts.mono, fontSize: 25, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.72)", lineHeight: 1.7, ...up(28) }}>
+          AI receptionist · 24/7
+          <br />
+          Any language · books your calendar
         </div>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1000, display: "flex", justifyContent: "center", ...up(38) }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1030, display: "flex", justifyContent: "center", ...up(38) }}>
         <Img src={staticFile("brand/logo.png")} style={{ width: 440 }} />
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1260, display: "flex", flexDirection: "column", alignItems: "center", ...up(48) }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1280, display: "flex", flexDirection: "column", alignItems: "center", ...up(48) }}>
         <div style={{ fontFamily: theme.fonts.body, fontSize: 34, color: "rgba(255,255,255,0.85)" }}>Call Sol, our AI receptionist</div>
         <div
           style={{
@@ -147,29 +223,35 @@ export const OneTakeCall: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <Clip src={`${SRC}/call-a.mp4`} from={0} to={A} />
-      <Clip src={`${SRC}/call-b.mp4`} from={A} to={END + 8} />
-      {frame >= LINE && frame < END ? <Line /> : null}
+      {frame < END + 8 ? <Clips /> : null}
+      <TopShade />
+      {LABELS.map((l, i) => (
+        <Label key={i} l={l} />
+      ))}
       {frame >= END - 6 ? <EndCard /> : null}
-      <Audio src={staticFile("audio/one-take-call.wav")} />
+      <Audio src={staticFile("audio/one-take-call-mix.wav")} />
     </AbsoluteFill>
   );
 };
 
 // ---------------------------------------------------------------- thumbnail
+// The four waves side by side would be busy; the cover is the letters wave
+// (the most striking frame) under the hook.
 export const OneTakeCallThumb: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "#000" }}>
-    <Img src={staticFile(`${SRC}/call-start.png`)} style={{ width: 1080, height: 1920, objectFit: "cover" }} />
+    <Img src={staticFile(`${SRC}/call-cover.png`)} style={{ width: 1080, height: 1920, objectFit: "cover" }} />
     <AbsoluteFill
       style={{
         background: "linear-gradient(180deg, rgba(4,8,12,0.92) 0%, rgba(4,8,12,0.75) 20%, rgba(4,8,12,0.2) 34%, transparent 42%)",
       }}
     />
     <div style={{ position: "absolute", left: 60, right: 60, top: 300, textAlign: "center", fontFamily: theme.fonts.display, fontWeight: 800, letterSpacing: "-0.02em" }}>
-      <div style={{ fontSize: 108, lineHeight: 1.02, color: "#fff", textShadow: "0 4px 30px rgba(0,0,0,0.6)" }}>
+      <div style={{ fontSize: 100, lineHeight: 1.02, color: "#fff", textShadow: "0 4px 30px rgba(0,0,0,0.6)" }}>
         9:42 pm.
         <br />
-        <span style={{ color: TEAL }}>Who answers?</span>
+        <span style={{ color: TEAL }}>Clinic closed.</span>
+        <br />
+        Still booked.
       </div>
     </div>
   </AbsoluteFill>
