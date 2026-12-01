@@ -1409,7 +1409,79 @@ def answer(total=26.6, dive=3.0, land=14.0, book=17.0, drop=19.0, chair=20.0, en
     print("wrote", name)
 
 
+
+def inside(total=34.9, worlds=(0.0, 3.0, 6.03, 10.93, 15.83, 20.73, 25.63), end=30.53, name="one-take-brand.wav"):
+    """The eSolutify brand one-take: a bright 120 bpm pop pulse that builds a
+    layer with each world she passes through (worlds = scene starts; the
+    second is the dive through the e), a lift and crash at each new world,
+    a warm open chord at the pool, a boom on the end card."""
+    bpm = 120
+    beat = 60 / bpm
+    bar = 4 * beat
+    s16 = beat / 4
+    g.RNG = np.random.default_rng(2604)
+    buf = np.zeros((2, int(total * SR)))
+    prog = [
+        (36, [60, 64, 67, 72], [72, 76, 79, 84]),  # C
+        (43, [59, 62, 67, 71], [71, 74, 79, 83]),  # G
+        (45, [57, 60, 64, 69], [69, 72, 76, 81]),  # Am
+        (41, [57, 60, 65, 69], [69, 72, 77, 81]),  # F
+    ]
+    dive, w = worlds[1], worlds
+    pool = w[-1]
+    level = lambda t: sum(t >= x for x in w[2:])  # 0 before the first world
+    for b in range(int(np.ceil(total / bar))):
+        root, pad, arp = prog[b % 4]
+        t0 = b * bar
+        if t0 >= total:
+            break
+        place(buf, g.pad_chord(pad, bar + 0.4, bright=1200 + 300 * level(t0)), t0, 0.35 if t0 < end else 0)
+        for i in range(16):
+            at = t0 + i * s16
+            if at >= end:
+                break
+            lv = level(at)
+            if at < dive and i % 4:
+                continue
+            if at >= pool and i % 2:
+                continue
+            n = arp[[0, 2, 1, 3][i % 4]] + (12 if (lv >= 3 and i % 8 == 6) else 0)
+            place(buf, g.pluck(n, 0.2, cutoff=1400 + 700 * min(lv, 4)), at, 0.2, pan=-0.35 + 0.7 * ((i * 3) % 5) / 4)
+        for k in range(4):
+            at = t0 + k * beat
+            if at >= end or at < dive or at >= pool:
+                continue
+            lv = level(at)
+            place(buf, g.kick(0.38, 140, 44, punch=0.8), at, 0.55)
+            place(buf, g.hat(0.035), at + beat / 2, 0.42, pan=0.3)
+            if lv >= 2 and k in (1, 3):
+                place(buf, g.clap(), at, 0.3, pan=0.05)
+            if lv >= 3:
+                place(buf, g.hat(0.12, open_=True), at + beat / 2, 0.2, pan=-0.25)
+            if lv >= 1:
+                for j in (0.5, 0.75):
+                    place(buf, g.bass_note(root - 12, beat * 0.22, cutoff=700), at + j * beat, 0.5)
+    place(buf, g.riser(1.6) * 0.35, dive - 1.6, 0.5)
+    place(buf, boom(2.0), dive, 0.5)
+    for x in w[2:]:
+        place(buf, g.riser(0.8) * 0.22, x - 0.8, 0.5)
+        place(buf, g.crash(1.6), x, 0.2)
+    place(buf, g.pad_chord([48, 60, 64, 67, 72, 76], end - pool + 1.0, bright=2600), pool, 0.5)
+    place(buf, g.pad_chord([36, 48, 55, 60, 64, 67], total - end, bright=2400), end, 1.2)
+    place(buf, g.crash(2.6), end, 0.32)
+    place(buf, boom(2.4), end, 0.6)
+    buf = reverb(buf, 0.24)
+    buf = hp(buf, 30)
+    buf = np.tanh(buf * 1.3) / np.tanh(1.3)
+    fo = int(1.4 * SR)
+    buf[:, -fo:] *= np.linspace(1, 0, fo)
+    write_wav(OUT / name, buf, -1.5)
+    print("wrote", name)
+
+
 PRESETS = {
+    # the eSolutify brand one-take (dive into the e)
+    "inside": inside,
     # the AI receptionist one-take (dive into the call)
     "answer": answer,
     # the Maya one-take (dive into the website)
