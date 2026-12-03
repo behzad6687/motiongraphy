@@ -1290,14 +1290,14 @@ Comment DEMO for a free website demo. You only pay if you love it.
 
 **Alt text:** "One continuous shot. At night a woman sprints across a glossy plaza toward a giant red 3D letter e inside a speech bubble, the eSolutify logo, and dives through its glowing centre. She runs up a staircase of floating website sections (Websites people explore), glides through a tunnel of glowing sound waves and chat bubbles (Every call and chat answered), bursts out over a sunset city map and slides down a giant red map pin (Found first on the map), floats up among giant social media posts and red hearts (Seen where people scroll), lands on a huge phone screen where a star app icon opens like a door (Right in their pocket), and steps out at a sunny resort pool, relaxing on a float as notifications pop from her phone (Your business, running. You, off the clock). The end card reads: Everything your business needs. In one place. Websites, AI receptionist, chatbots, local SEO, ads, social, apps. eSolutify. Free website demo, pay only if you love it. Comment DEMO."
 
-## 24. Client: Salon De Miel, lip and eyeliner healing day by day (Persian, 24s)
+## 24. Client: Salon De Miel, lip and eyeliner healing day by day (Persian + English, 35s)
 
-**Video:** `renders/clients/salondemiel/lip-eyeliner-healing-reel-fa.mp4` (9:16, no voice, Persian on-screen text; music `public/audio/miel-healing.wav`, `scripts/gen_story_music.py honey`, a soft bell on each stage)
-**Thumbnail / Reel cover:** `renders/clients/salondemiel/lip-eyeliner-healing-reel-fa-thumbnail.jpg`
-**Composition:** `src/clients/salondemiel/HealingReel.tsx` (`Miel-healing`, `Thumb-Miel-healing`)
-**Source:** salondemiel.com/fa/tatoo-lab-va-khat-cheshm-daem-rooz-be-rooz (every line is from the article; the brand's own colours, emblem and fonts)
+**Videos:** `renders/clients/salondemiel/lip-eyeliner-healing-reel-fa.mp4` (Persian) and `renders/clients/salondemiel/lip-eyeliner-healing-reel-en.mp4` (English) (9:16, no voice, on-screen text; music `public/audio/miel-healing.wav`, `scripts/gen_story_music.py honey`, a soft bell on each stage). Paced for reading: each healing stage holds ~3.8 s.
+**Thumbnails / Reel covers:** `renders/clients/salondemiel/lip-eyeliner-healing-reel-fa-thumbnail.jpg`, `renders/clients/salondemiel/lip-eyeliner-healing-reel-en-thumbnail.jpg`
+**Composition:** `src/clients/salondemiel/HealingReel.tsx` (`Miel-healing-fa`, `Miel-healing-en`, `Thumb-Miel-healing-fa`, `Thumb-Miel-healing-en`)
+**Sources:** salondemiel.com/fa/tatoo-lab-va-khat-cheshm-daem-rooz-be-rooz and salondemiel.com/en/permanent-makeup-lips-eyeliner-healing (each version uses its own page's wording; the brand's own colours, emblem and fonts)
 
-What it shows: the hook "تاتو لب بعد از یک هفته کم‌رنگ شد؟ در بیشتر موارد، کاملاً طبیعی است." over a photo of a lip tattoo session; then the healing timeline in five stages (روز ۱ و ۲، روز ۳ تا ۷، روز ۷ تا ۱۴، هفته‌ی ۳ تا ۶، هفته‌ی ۴ تا ۶), with a drawn lip and eyeliner changing colour at each stage (dark and swollen, flaking, pale and chalky, the colour returning, the touch-up) and one line from the article per stage; three aftercare tips (don't pick the flakes, at least 10 days no sun or swimming, a menthol-free unscented balm then SPF 30 for lips); and Sara's card: Salon De Miel, Greenfield Park, call or text (514) 834-4953, services in French, English and Persian.
+What it shows: the hook ("Lip tattoo faded after a week? Most of the time, that's normal.") over a photo of a lip tattoo session; the healing timeline in five stages (days 1 and 2, days 3 to 7, days 7 to 14, weeks 3 to 6, weeks 4 to 6) with a drawn lip and eyeliner changing colour at each stage (dark and swollen, flaking, pale and chalky, the colour returning, the touch-up) and one line from the article per stage; three aftercare tips; and Sara's card: Salon De Miel, Greenfield Park, call or text (514) 834-4953, service in French, English and Persian.
 
 **Caption (Persian)**
 
@@ -1318,6 +1318,27 @@ What it shows: the hook "تاتو لب بعد از یک هفته کم‌رنگ �
 Salon De Miel، گرینفیلد پارک · خدمات به فرانسوی، انگلیسی و فارسی
 
 #آرایش_دائم #تاتو_لب #خط_چشم_دائم #مونترال #SalonDeMiel
+```
+
+**Caption (English)**
+
+```
+Lip tattoo faded after a week? 💋
+Most of the time, that's normal.
+
+Permanent lips and eyeliner, healing day by day:
+Days 1 and 2: dark colour, a little swelling
+Days 3 to 7: light peeling (don't pick the flakes)
+Days 7 to 14: the ghosting phase
+Weeks 3 to 6: the colour gradually returns
+Weeks 4 to 6: the touch-up
+
+Pregnant, breastfeeding, prone to cold sores or taking medication? We talk about it at your consultation, and check with your doctor about any health questions.
+
+For a question or an appointment, call or text Sara at (514) 834-4953.
+Salon De Miel, Greenfield Park · Service in French, English and Persian
+
+#permanentmakeup #lipblush #permanenteyeliner #southshore #montreal
 ```
 
 **Alt text (Persian):** "ریلز آموزشی Salon De Miel درباره‌ی روند بهبود تاتو لب و خط چشم دائم. اول عکسی از جلسه‌ی تاتو لب و این سؤال: تاتو لب بعد از یک هفته کم‌رنگ شد؟ در بیشتر موارد، کاملاً طبیعی است. بعد یک خط زمانی پنج مرحله‌ای با تصویر یک لب و یک خط چشم که رنگشان در هر مرحله عوض می‌شود: روز ۱ و ۲ تیره و کمی متورم، روز ۳ تا ۷ پوسته‌ریزی، روز ۷ تا ۱۴ کم‌رنگ و گچی یعنی مرحله‌ی محو شدن، هفته‌ی ۳ تا ۶ برگشت رنگ، و هفته‌ی ۴ تا ۶ جلسه‌ی ترمیم. سپس سه نکته‌ی مراقبتی: پوسته‌ها را نکنید، دست‌کم ۱۰ روز نه آفتاب نه شنا، و برای لب بالم بدون منتول و عطر و بعد SPF ۳۰. در پایان لوگوی Salon De Miel، سارا لاری، گرینفیلد پارک، و شماره‌ی (514) 834-4953 برای تماس یا پیامک."

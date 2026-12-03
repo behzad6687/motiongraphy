@@ -1480,12 +1480,12 @@ def inside(total=34.9, worlds=(0.0, 3.0, 6.03, 10.93, 15.83, 20.73, 25.63), end=
 
 
 
-def honey(total=24.5, stages=(3.2, 5.8, 8.4, 11.0, 13.6), care=16.2, cta=20.2, name="miel-healing.wav"):
-    """Salon De Miel, lip and eyeliner healing reel: warm and light, 90 bpm.
+def honey(total=34.67, stages=(4.67, 8.47, 12.27, 16.07, 19.87), care=23.67, cta=29.33, name="miel-healing.wav"):
+    """Salon De Miel, lip and eyeliner healing reel: warm and light, 84 bpm.
     Felt piano and a soft pad from the start, a gentle beat from the first
     stage, a bell chime on every stage, a lift into the care tips and a warm
     open chord with a soft boom under Sara's card."""
-    bpm = 90
+    bpm = 84
     beat = 60 / bpm
     bar = 4 * beat
     s8 = beat / 2

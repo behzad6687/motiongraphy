@@ -520,16 +520,36 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
         />
         <Composition
-          id="Miel-healing"
+          id="Miel-healing-fa"
           component={MielHealingReel}
+          defaultProps={{ lang: "fa" as const }}
           durationInFrames={MIEL_HEALING_DURATION}
           fps={30}
           width={1080}
           height={1920}
         />
         <Composition
-          id="Thumb-Miel-healing"
+          id="Thumb-Miel-healing-fa"
           component={MielHealingThumb}
+          defaultProps={{ lang: "fa" as const }}
+          durationInFrames={1}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Miel-healing-en"
+          component={MielHealingReel}
+          defaultProps={{ lang: "en" as const }}
+          durationInFrames={MIEL_HEALING_DURATION}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Thumb-Miel-healing-en"
+          component={MielHealingThumb}
+          defaultProps={{ lang: "en" as const }}
           durationInFrames={1}
           fps={30}
           width={1080}

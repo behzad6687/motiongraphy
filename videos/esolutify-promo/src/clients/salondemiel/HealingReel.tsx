@@ -1,4 +1,4 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { Audio } from "@remotion/media";
 import {
   AbsoluteFill,
@@ -13,22 +13,24 @@ import {
 import { ease } from "../../reel/kit";
 import { clamp, theme } from "../../theme";
 
-// Salon De Miel (Sara Lari, Greenfield Park): a 24 s Persian reel from the
-// article "تاتو لب و خط چشم دائم در ساحل جنوبی: روز به روز"
-// (salondemiel.com/fa/tatoo-lab-va-khat-cheshm-daem-rooz-be-rooz).
-//   0–96      hook: lip tattoo faded after a week? In most cases, normal.
-//   96–486    the healing timeline, five stages: a lip and an eyeliner drawn
-//             in the salon's palette change colour stage by stage
-//   486–606   aftercare at home, three tips
-//   606–735   Sara's card: call or text (514) 834-4953
-// Every line is from the article. Type: Vazirmatn (the site's own Persian
-// type), the wordmark in Forum. Music: scripts/gen_story_music.py honey.
+// Salon De Miel (Sara Lari, Greenfield Park): a 35 s reel from the article
+// "Lips and Eyeliner Healing Day by Day", in Persian
+// (salondemiel.com/fa/tatoo-lab-va-khat-cheshm-daem-rooz-be-rooz) and in
+// English (salondemiel.com/en/permanent-makeup-lips-eyeliner-healing), each
+// with that page's own wording.
+//   0–140     hook: lip tattoo faded after a week? Most of the time, normal.
+//   140–710   the healing timeline, five stages of ~3.8 s: a lip and an
+//             eyeliner drawn in the salon's palette change colour stage by stage
+//   710–880   aftercare at home, three tips
+//   880–1040  Sara's card: call or text (514) 834-4953
+// Type: Vazirmatn for Persian and Forum + Figtree for English (the site's
+// own), the wordmark in Forum. Music: scripts/gen_story_music.py honey.
 
-export const MIEL_HEALING_DURATION = 735;
-const T_STAGES = 96;
-const STAGE = 78;
-const T_CARE = T_STAGES + 5 * STAGE; // 486
-const T_CTA = 606;
+export const MIEL_HEALING_DURATION = 1040;
+const T_STAGES = 140;
+const STAGE = 114;
+const T_CARE = T_STAGES + 5 * STAGE; // 710
+const T_CTA = 880;
 
 const C = {
   cream: "#FFF9EE",
@@ -42,15 +44,10 @@ const C = {
   line: "#EBDCC0",
   grad: "linear-gradient(135deg,#FFD23F 0%,#F7B21C 45%,#EE8F0C 100%)",
 };
-const FA = theme.fonts.vazir;
 const Z = "‌"; // zero-width non-joiner
 
 // stages: when, lips, eyeliner, extra line; plus how the drawing looks
 type Stage = {
-  when: string;
-  lip: string;
-  eye: string;
-  note: string;
   lipColor: string;
   linerColor: string;
   liner: number; // stroke width
@@ -60,10 +57,6 @@ type Stage = {
 };
 const STAGES: Stage[] = [
   {
-    when: "روز ۱ و ۲",
-    lip: "ورم، رنگ پررنگ و تیره",
-    eye: `پلک${Z}ها کمی ورم دارند، خط ضخیم و تیره است`,
-    note: `فعلاً درباره${Z}ی رنگ قضاوت نکنید.`,
     lipColor: "#8C1D2C",
     linerColor: "#120E0C",
     liner: 0.17,
@@ -72,10 +65,6 @@ const STAGES: Stage[] = [
     chalk: 0,
   },
   {
-    when: "روز ۳ تا ۷",
-    lip: `پوست کمی پوسته می${Z}شود`,
-    eye: `پوسته${Z}های نازک در طول خط`,
-    note: `پوسته${Z}ها را نکنید: رنگدانه را هم با خود می${Z}برند.`,
     lipColor: "#9E3A45",
     linerColor: "#2A2320",
     liner: 0.14,
@@ -84,10 +73,6 @@ const STAGES: Stage[] = [
     chalk: 0.05,
   },
   {
-    when: "روز ۷ تا ۱۴",
-    lip: `رنگ کم${Z}رنگ و حالت گچی`,
-    eye: `خط کم${Z}رنگ${Z}تر یا کمی نامنظم`,
-    note: `مرحله${Z}ی محو شدن\nدر بیشتر موارد کاملاً طبیعی است.`,
     lipColor: "#E2B3AE",
     linerColor: "#9A928C",
     liner: 0.08,
@@ -96,10 +81,6 @@ const STAGES: Stage[] = [
     chalk: 1,
   },
   {
-    when: `هفته${Z}ی ۳ تا ۶`,
-    lip: `رنگ کم${Z}کم برمی${Z}گردد`,
-    eye: `نتیجه واضح${Z}تر می${Z}شود`,
-    note: `سطح پوست حدود ۲۱ روز بعد ترمیم می${Z}شود.`,
     lipColor: "#C4505F",
     linerColor: "#2B2523",
     liner: 0.1,
@@ -108,10 +89,6 @@ const STAGES: Stage[] = [
     chalk: 0.15,
   },
   {
-    when: `هفته${Z}ی ۴ تا ۶`,
-    lip: `جلسه${Z}ی ترمیم`,
-    eye: `جلسه${Z}ی ترمیم`,
-    note: `نتیجه${Z}ی واقعی را در جلسه${Z}ی ترمیم می${Z}سنجیم.`,
     lipColor: "#C24A5C",
     linerColor: "#1E1917",
     liner: 0.1,
@@ -120,6 +97,105 @@ const STAGES: Stage[] = [
     chalk: 0,
   },
 ];
+
+
+// the words, per language, from that language's page of the article
+type Copy = {
+  dir: "rtl" | "ltr";
+  head: string; // headline font
+  headW: number;
+  body: string;
+  bodyW: number;
+  chip: string;
+  hook: [string, string];
+  answer: string;
+  title: string;
+  lips: string;
+  eyeliner: string;
+  stages: { when: string; lip: string; eye: string; note: string }[];
+  careChip: string;
+  careTitle: string;
+  tips: [string, string][];
+  careNote: string;
+  ctaTitle: string;
+  ctaSub: string;
+  ctaChip: string;
+  ctaLangs: string;
+  thumbLabels: [string, string, string];
+  arrow: string;
+};
+const COPY: Record<"fa" | "en", Copy> = {
+  fa: {
+    dir: "rtl",
+    head: theme.fonts.vazir,
+    headW: 800,
+    body: theme.fonts.vazir,
+    bodyW: 700,
+    chip: "آرایش دائم · روز به روز",
+    hook: ["تاتو لب بعد از یک هفته", `کم${Z}رنگ شد؟`],
+    answer: "در بیشتر موارد، کاملاً طبیعی است.",
+    title: "روند بهبود، روز به روز",
+    lips: "لب",
+    eyeliner: "خط چشم",
+    stages: [
+      { when: "روز ۱ و ۲", lip: "ورم، رنگ پررنگ و تیره", eye: `پلک${Z}ها کمی ورم دارند، خط ضخیم و تیره است`, note: `فعلاً درباره${Z}ی رنگ قضاوت نکنید.` },
+      { when: "روز ۳ تا ۷", lip: `پوست کمی پوسته می${Z}شود`, eye: `پوسته${Z}های نازک در طول خط`, note: `پوسته${Z}ها را نکنید: رنگدانه را هم با خود می${Z}برند.` },
+      { when: "روز ۷ تا ۱۴", lip: `رنگ کم${Z}رنگ و حالت گچی`, eye: `خط کم${Z}رنگ${Z}تر یا کمی نامنظم`, note: `مرحله${Z}ی محو شدن\nدر بیشتر موارد کاملاً طبیعی است.` },
+      { when: `هفته${Z}ی ۳ تا ۶`, lip: `رنگ کم${Z}کم برمی${Z}گردد`, eye: `نتیجه واضح${Z}تر می${Z}شود`, note: `سطح پوست حدود ۲۱ روز بعد ترمیم می${Z}شود.` },
+      { when: `هفته${Z}ی ۴ تا ۶`, lip: `جلسه${Z}ی ترمیم`, eye: `جلسه${Z}ی ترمیم`, note: `نتیجه${Z}ی واقعی را در جلسه${Z}ی ترمیم می${Z}سنجیم.` },
+    ],
+    careChip: "مراقبت در خانه",
+    careTitle: `در دوره${Z}ی بهبودی`,
+    tips: [
+      ["✋", `پوسته${Z}ها و دلمه${Z}ها را نکنید.`],
+      ["☀️", `دست${Z}کم ۱۰ روز: نه آفتاب، نه شنا.`],
+      ["💋", "برای لب: بالم بدون منتول و عطر، بعد SPF ۳۰."],
+    ],
+    careNote: "و دستورالعمل مراقبتی بعد از جلسه را دنبال کنید.",
+    ctaTitle: "تاتو لب و خط چشم دائم",
+    ctaSub: "با سارا، در گرینفیلد پارک",
+    ctaChip: "برای سؤال یا گرفتن نوبت، تماس یا پیامک",
+    ctaLangs: `خدمات به زبان${Z}های فرانسوی، انگلیسی و فارسی`,
+    thumbLabels: ["روز ۲", "روز ۱۰", `هفته${Z}ی ۵`],
+    arrow: "←",
+  },
+  en: {
+    dir: "ltr",
+    head: theme.fonts.forum,
+    headW: 400,
+    body: theme.fonts.figtree,
+    bodyW: 600,
+    chip: "Permanent makeup · day by day",
+    hook: ["Lip tattoo faded", "after a week?"],
+    answer: "Most of the time, that's normal.",
+    title: "The healing timeline, day by day",
+    lips: "Lips",
+    eyeliner: "Eyeliner",
+    stages: [
+      { when: "Days 1 and 2", lip: "Swelling, bright and dark colour", eye: "Slightly swollen eyelids, thick and dark line", note: "Don't judge the colour yet." },
+      { when: "Days 3 to 7", lip: "The skin peels lightly", eye: "Thin scabs along the line", note: "Let the flakes fall off on their own:\npulling one off can take pigment with it." },
+      { when: "Days 7 to 14", lip: "Pale, chalky colour", eye: "Lighter or slightly uneven line", note: "The ghosting phase\nusually a normal part of healing." },
+      { when: "Weeks 3 to 6", lip: "The colour gradually returns", eye: "The result becomes clearer", note: "The surface closes up around day 21." },
+      { when: "Weeks 4 to 6", lip: "Touch-up", eye: "Touch-up", note: "The true result is judged at the touch-up." },
+    ],
+    careChip: "Home care",
+    careTitle: "While you heal",
+    tips: [
+      ["✋", "Don't pick at flakes or scabs."],
+      ["☀️", "At least 10 days: no sun, no swimming."],
+      ["💋", "For lips: a balm with no menthol or fragrance, then SPF 30."],
+    ],
+    careNote: "And follow the aftercare sheet from your session.",
+    ctaTitle: "Permanent lips & eyeliner",
+    ctaSub: "with Sara, in Greenfield Park",
+    ctaChip: "Questions or appointments: call or text",
+    ctaLangs: "Service in French, English and Persian",
+    thumbLabels: ["Day 2", "Day 10", "Week 5"],
+    arrow: "→",
+  },
+};
+const LangCtx = createContext<Copy>(COPY.fa);
+const useCopy = () => useContext(LangCtx);
 
 // ---------------------------------------------------------------- helpers
 const useStageMix = () => {
@@ -154,7 +230,9 @@ const Rise: React.FC<{ at: number; children: React.ReactNode; style?: React.CSSP
   );
 };
 
-const Chip: React.FC<{ children: React.ReactNode; dark?: boolean }> = ({ children, dark }) => (
+const Chip: React.FC<{ children: React.ReactNode; dark?: boolean }> = ({ children, dark }) => {
+  const L = useCopy();
+  return (
   <span
     style={{
       display: "inline-block",
@@ -162,7 +240,7 @@ const Chip: React.FC<{ children: React.ReactNode; dark?: boolean }> = ({ childre
       borderRadius: 99,
       background: dark ? "rgba(255,210,63,0.12)" : C.cream2,
       border: `1.5px solid ${dark ? "rgba(255,210,63,0.4)" : C.line}`,
-      fontFamily: FA,
+      fontFamily: L.body,
       fontWeight: 600,
       fontSize: 32,
       color: dark ? "#FFD23F" : C.amber,
@@ -170,7 +248,8 @@ const Chip: React.FC<{ children: React.ReactNode; dark?: boolean }> = ({ childre
   >
     {children}
   </span>
-);
+  );
+};
 
 const Backdrop: React.FC = () => {
   const frame = useCurrentFrame();
@@ -270,6 +349,7 @@ const Eye: React.FC<{ size: number }> = ({ size }) => {
 // ---------------------------------------------------------------- scenes
 const Hook: React.FC = () => {
   const frame = useCurrentFrame();
+  const L = useCopy();
   const out = ease(frame, T_STAGES - 8, T_STAGES, theme.ease.in);
   const z = 1.06 - 0.06 * ease(frame, 0, T_STAGES);
   return (
@@ -289,21 +369,19 @@ const Hook: React.FC = () => {
         <Img src={staticFile("clients/salondemiel/procedure.webp")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "35% 60%", scale: String(z) }} />
         <AbsoluteFill style={{ background: "linear-gradient(180deg, transparent 55%, rgba(35,26,17,0.35))" }} />
       </div>
-      <div style={{ position: "absolute", left: 70, right: 70, top: 950, direction: "rtl", textAlign: "center" }}>
-        <Rise at={4}>
-          <Chip>آرایش دائم · روز به روز</Chip>
+      <div style={{ position: "absolute", left: 70, right: 70, top: 950, direction: L.dir, textAlign: "center" }}>
+        <Rise at={6}>
+          <Chip>{L.chip}</Chip>
         </Rise>
-        <Rise at={10} style={{ marginTop: 34 }}>
-          <div style={{ fontFamily: FA, fontWeight: 800, fontSize: 82, lineHeight: 1.35, color: C.ink }}>
-            تاتو لب بعد از یک هفته
+        <Rise at={14} style={{ marginTop: 34 }}>
+          <div style={{ fontFamily: L.head, fontWeight: L.headW, fontSize: L.dir === "ltr" ? 100 : 82, lineHeight: L.dir === "ltr" ? 1.1 : 1.35, color: C.ink }}>
+            {L.hook[0]}
             <br />
-            {`کم${Z}رنگ شد؟`}
+            {L.hook[1]}
           </div>
         </Rise>
-        <Rise at={40} style={{ marginTop: 30 }}>
-          <div style={{ fontFamily: FA, fontWeight: 700, fontSize: 56, lineHeight: 1.4, color: C.amber }}>
-            {`در بیشتر موارد، کاملاً طبیعی است.`}
-          </div>
+        <Rise at={62} style={{ marginTop: 30 }}>
+          <div style={{ fontFamily: L.body, fontWeight: 700, fontSize: 56, lineHeight: 1.4, color: C.amber }}>{L.answer}</div>
         </Rise>
       </div>
     </AbsoluteFill>
@@ -314,7 +392,8 @@ const Timeline: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const m = useStageMix();
-  const s = STAGES[m.k];
+  const L = useCopy();
+  const s = L.stages[m.k];
   const inn = ease(frame, T_STAGES, T_STAGES + 12);
   const out = ease(frame, T_CARE - 8, T_CARE, theme.ease.in);
   const pop = spring({ frame: m.local, fps, config: theme.spring.snappy });
@@ -332,7 +411,7 @@ const Timeline: React.FC = () => {
         flexDirection: "column",
         alignItems: "center",
         paddingTop: 30,
-        direction: "rtl",
+        direction: L.dir,
       }}
     >
       <Chip>{label}</Chip>
@@ -341,7 +420,7 @@ const Timeline: React.FC = () => {
         style={{
           height: 100,
           padding: "0 26px",
-          fontFamily: FA,
+          fontFamily: L.body,
           fontWeight: 600,
           fontSize: 31,
           lineHeight: 1.45,
@@ -355,10 +434,10 @@ const Timeline: React.FC = () => {
     </div>
   );
   return (
-    <AbsoluteFill style={{ opacity: inn * (1 - out), direction: "rtl" }}>
+    <AbsoluteFill style={{ opacity: inn * (1 - out), direction: L.dir }}>
       <div style={{ position: "absolute", top: 330, left: 0, right: 0, textAlign: "center" }}>
-        <div style={{ fontFamily: FA, fontWeight: 800, fontSize: 66, color: C.ink }}>{`روند بهبود، روز به روز`}</div>
-        {/* progress: five steps, right to left */}
+        <div style={{ fontFamily: L.head, fontWeight: L.headW, fontSize: L.dir === "ltr" ? 68 : 66, color: C.ink }}>{L.title}</div>
+        {/* progress: five steps, in reading order */}
         <div style={{ marginTop: 34, display: "flex", justifyContent: "center", alignItems: "center", gap: 0 }}>
           {STAGES.map((_, i) => (
             <React.Fragment key={i}>
@@ -380,9 +459,9 @@ const Timeline: React.FC = () => {
         <div
           style={{
             display: "inline-block",
-            fontFamily: FA,
-            fontWeight: 800,
-            fontSize: 96,
+            fontFamily: L.head,
+            fontWeight: L.headW,
+            fontSize: L.dir === "ltr" ? 110 : 96,
             color: C.amber,
             scale: String(0.9 + 0.1 * pop),
             opacity: textO,
@@ -392,8 +471,8 @@ const Timeline: React.FC = () => {
         </div>
       </div>
       <div style={{ position: "absolute", top: 740, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 40 }}>
-        {card("لب", <Lips size={360} />, s.lip)}
-        {card("خط چشم", <Eye size={350} />, s.eye)}
+        {card(L.lips, <Lips size={360} />, s.lip)}
+        {card(L.eyeliner, <Eye size={350} />, s.eye)}
       </div>
       <div style={{ position: "absolute", top: 1290, left: 80, right: 80, textAlign: "center", opacity: textO }}>
         <div
@@ -402,7 +481,7 @@ const Timeline: React.FC = () => {
             padding: "26px 40px",
             borderRadius: 30,
             background: m.k === 2 ? C.grad : C.cream2,
-            fontFamily: FA,
+            fontFamily: L.body,
             fontWeight: 700,
             fontSize: 40,
             lineHeight: 1.45,
@@ -417,28 +496,24 @@ const Timeline: React.FC = () => {
   );
 };
 
-const TIPS: [string, string][] = [
-  ["✋", `پوسته${Z}ها و دلمه${Z}ها را نکنید.`],
-  ["☀️", `دست${Z}کم ۱۰ روز: نه آفتاب، نه شنا.`],
-  ["💋", `برای لب: بالم بدون منتول و عطر، بعد SPF ۳۰.`],
-];
 const Care: React.FC = () => {
   const frame = useCurrentFrame();
+  const L = useCopy();
   const inn = ease(frame, T_CARE, T_CARE + 10);
   const out = ease(frame, T_CTA - 8, T_CTA, theme.ease.in);
   return (
-    <AbsoluteFill style={{ opacity: inn * (1 - out), direction: "rtl" }}>
+    <AbsoluteFill style={{ opacity: inn * (1 - out), direction: L.dir }}>
       <div style={{ position: "absolute", top: 300, left: 70, right: 70, textAlign: "center" }}>
         <Rise at={T_CARE + 2}>
-          <Chip>{`مراقبت در خانه`}</Chip>
+          <Chip>{L.careChip}</Chip>
         </Rise>
-        <Rise at={T_CARE + 8} style={{ marginTop: 26 }}>
-          <div style={{ fontFamily: FA, fontWeight: 800, fontSize: 70, lineHeight: 1.35, color: C.ink }}>{`در دوره${Z}ی بهبودی`}</div>
+        <Rise at={T_CARE + 10} style={{ marginTop: 26 }}>
+          <div style={{ fontFamily: L.head, fontWeight: L.headW, fontSize: L.dir === "ltr" ? 84 : 70, lineHeight: 1.35, color: C.ink }}>{L.careTitle}</div>
         </Rise>
       </div>
       <div style={{ position: "absolute", top: 640, left: 80, right: 80 }}>
-        {TIPS.map(([icon, text], i) => (
-          <Rise key={i} at={T_CARE + 18 + i * 12} style={{ marginBottom: 30 }}>
+        {L.tips.map(([icon, text], i) => (
+          <Rise key={i} at={T_CARE + 24 + i * 22} style={{ marginBottom: 30 }}>
             <div
               style={{
                 display: "flex",
@@ -454,14 +529,12 @@ const Care: React.FC = () => {
               <div style={{ width: 92, height: 92, flexShrink: 0, borderRadius: 26, background: C.grad, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 50 }}>
                 {icon}
               </div>
-              <div style={{ fontFamily: FA, fontWeight: 700, fontSize: 44, lineHeight: 1.45, color: C.ink }}>{text}</div>
+              <div style={{ fontFamily: L.body, fontWeight: L.bodyW, fontSize: 44, lineHeight: 1.4, color: C.ink }}>{text}</div>
             </div>
           </Rise>
         ))}
-        <Rise at={T_CARE + 58} style={{ marginTop: 18, textAlign: "center" }}>
-          <div style={{ fontFamily: FA, fontWeight: 600, fontSize: 34, lineHeight: 1.5, color: C.ink3 }}>
-            {`و دستورالعمل مراقبتی بعد از جلسه را دنبال کنید.`}
-          </div>
+        <Rise at={T_CARE + 100} style={{ marginTop: 18, textAlign: "center" }}>
+          <div style={{ fontFamily: L.body, fontWeight: 600, fontSize: 34, lineHeight: 1.5, color: C.ink3 }}>{L.careNote}</div>
         </Rise>
       </div>
     </AbsoluteFill>
@@ -482,13 +555,14 @@ const Wordmark: React.FC<{ scale?: number }> = ({ scale = 1 }) => (
 
 const Cta: React.FC = () => {
   const frame = useCurrentFrame();
+  const L = useCopy();
   const inn = ease(frame, T_CTA - 6, T_CTA + 8);
   return (
     <AbsoluteFill
       style={{
         opacity: inn,
         background: `radial-gradient(ellipse 800px 700px at 50% 35%, rgba(242,162,12,0.22), transparent 70%), ${C.deep}`,
-        direction: "rtl",
+        direction: L.dir,
       }}
     >
       <div style={{ position: "absolute", top: 380, left: 60, right: 60 }}>
@@ -497,14 +571,12 @@ const Cta: React.FC = () => {
         </Rise>
       </div>
       <div style={{ position: "absolute", top: 700, left: 70, right: 70, textAlign: "center" }}>
-        <Rise at={T_CTA + 12}>
-          <div style={{ fontFamily: FA, fontWeight: 800, fontSize: 68, lineHeight: 1.4, color: "#FFF9EE" }}>{`تاتو لب و خط چشم دائم`}</div>
-          <div style={{ marginTop: 10, fontFamily: FA, fontWeight: 600, fontSize: 40, lineHeight: 1.5, color: "#D9C9AE" }}>
-            {`با سارا، در گرینفیلد پارک`}
-          </div>
+        <Rise at={T_CTA + 16}>
+          <div style={{ fontFamily: L.head, fontWeight: L.headW, fontSize: L.dir === "ltr" ? 80 : 68, lineHeight: 1.3, color: "#FFF9EE" }}>{L.ctaTitle}</div>
+          <div style={{ marginTop: 10, fontFamily: L.body, fontWeight: 600, fontSize: 40, lineHeight: 1.5, color: "#D9C9AE" }}>{L.ctaSub}</div>
         </Rise>
-        <Rise at={T_CTA + 24} style={{ marginTop: 64 }}>
-          <Chip dark>{`برای سؤال یا گرفتن نوبت، تماس یا پیامک`}</Chip>
+        <Rise at={T_CTA + 34} style={{ marginTop: 64 }}>
+          <Chip dark>{L.ctaChip}</Chip>
           <div
             style={{
               margin: "26px auto 0",
@@ -523,17 +595,18 @@ const Cta: React.FC = () => {
             (514) 834-4953
           </div>
         </Rise>
-        <Rise at={T_CTA + 36} style={{ marginTop: 40 }}>
-          <div style={{ fontFamily: FA, fontWeight: 600, fontSize: 34, color: "#BFAF95" }}>{`خدمات به زبان${Z}های فرانسوی، انگلیسی و فارسی`}</div>
+        <Rise at={T_CTA + 50} style={{ marginTop: 40 }}>
+          <div style={{ fontFamily: L.body, fontWeight: 600, fontSize: 34, color: "#BFAF95" }}>{L.ctaLangs}</div>
         </Rise>
       </div>
     </AbsoluteFill>
   );
 };
 
-export const MielHealingReel: React.FC = () => {
+export const MielHealingReel: React.FC<{ lang: "fa" | "en" }> = ({ lang }) => {
   const frame = useCurrentFrame();
   return (
+    <LangCtx.Provider value={COPY[lang]}>
     <AbsoluteFill style={{ backgroundColor: C.cream }}>
       <Backdrop />
       {frame < T_STAGES + 2 ? <Hook /> : null}
@@ -542,37 +615,45 @@ export const MielHealingReel: React.FC = () => {
       {frame >= T_CTA - 8 ? <Cta /> : null}
       <Audio src={staticFile("audio/miel-healing.wav")} volume={0.85} />
     </AbsoluteFill>
+    </LangCtx.Provider>
   );
 };
 
 // ---------------------------------------------------------------- thumbnail
 // The cover: the hook over the lips at their palest and darkest, with the
 // brand. Key content inside the 4:5 grid crop (y 285–1635).
-export const MielHealingThumb: React.FC = () => (
-  <AbsoluteFill style={{ backgroundColor: C.cream, direction: "rtl" }}>
-    <Backdrop />
-    <div style={{ position: "absolute", top: 330, left: 60, right: 60, textAlign: "center" }}>
-      <Chip>آرایش دائم · روز به روز</Chip>
-      <div style={{ marginTop: 34, fontFamily: FA, fontWeight: 800, fontSize: 92, lineHeight: 1.35, color: C.ink }}>
-        تاتو لب بعد از یک هفته
-        <br />
-        <span style={{ color: C.amber }}>{`کم${Z}رنگ شد؟`}</span>
-      </div>
-    </div>
-    <div style={{ position: "absolute", top: 880, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 26, alignItems: "center" }}>
-      <ThumbLips color="#8C1D2C" label="روز ۲" />
-      <div style={{ fontSize: 52, color: C.honey, fontFamily: FA }}>←</div>
-      <ThumbLips color="#E2B3AE" chalk label="روز ۱۰" />
-      <div style={{ fontSize: 52, color: C.honey, fontFamily: FA }}>←</div>
-      <ThumbLips color="#C24A5C" label={`هفته${Z}ی ۵`} />
-    </div>
-    <div style={{ position: "absolute", top: 1330, left: 60, right: 60, textAlign: "center" }}>
-      <div style={{ fontFamily: FA, fontWeight: 700, fontSize: 54, color: C.amber }}>{`در بیشتر موارد، کاملاً طبیعی است.`}</div>
-    </div>
-  </AbsoluteFill>
-);
+export const MielHealingThumb: React.FC<{ lang: "fa" | "en" }> = ({ lang }) => {
+  const L = COPY[lang];
+  return (
+    <LangCtx.Provider value={L}>
+      <AbsoluteFill style={{ backgroundColor: C.cream, direction: L.dir }}>
+        <Backdrop />
+        <div style={{ position: "absolute", top: 330, left: 60, right: 60, textAlign: "center" }}>
+          <Chip>{L.chip}</Chip>
+          <div style={{ marginTop: 34, fontFamily: L.head, fontWeight: L.headW, fontSize: L.dir === "ltr" ? 112 : 92, lineHeight: L.dir === "ltr" ? 1.08 : 1.35, color: C.ink }}>
+            {L.hook[0]}
+            <br />
+            <span style={{ color: C.amber }}>{L.hook[1]}</span>
+          </div>
+        </div>
+        <div style={{ position: "absolute", top: 880, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 26, alignItems: "center" }}>
+          <ThumbLips color="#8C1D2C" label={L.thumbLabels[0]} />
+          <div style={{ fontSize: 52, color: C.honey, fontFamily: L.body }}>{L.arrow}</div>
+          <ThumbLips color="#E2B3AE" chalk label={L.thumbLabels[1]} />
+          <div style={{ fontSize: 52, color: C.honey, fontFamily: L.body }}>{L.arrow}</div>
+          <ThumbLips color="#C24A5C" label={L.thumbLabels[2]} />
+        </div>
+        <div style={{ position: "absolute", top: 1330, left: 60, right: 60, textAlign: "center" }}>
+          <div style={{ fontFamily: L.body, fontWeight: 700, fontSize: 54, color: C.amber }}>{L.answer}</div>
+        </div>
+      </AbsoluteFill>
+    </LangCtx.Provider>
+  );
+};
 
-const ThumbLips: React.FC<{ color: string; chalk?: boolean; label: string }> = ({ color, chalk, label }) => (
+const ThumbLips: React.FC<{ color: string; chalk?: boolean; label: string }> = ({ color, chalk, label }) => {
+  const L = useCopy();
+  return (
   <div style={{ textAlign: "center" }}>
     <svg width={240} height={142} viewBox="-1.15 -0.62 2.3 1.36">
       <path d={UPPER} fill={color} />
@@ -584,6 +665,7 @@ const ThumbLips: React.FC<{ color: string; chalk?: boolean; label: string }> = (
         </g>
       ) : null}
     </svg>
-    <div style={{ marginTop: 14, fontFamily: FA, fontWeight: 700, fontSize: 38, color: C.ink2 }}>{label}</div>
+    <div style={{ marginTop: 14, fontFamily: L.body, fontWeight: 700, fontSize: 38, color: C.ink2 }}>{label}</div>
   </div>
-);
+  );
+};
