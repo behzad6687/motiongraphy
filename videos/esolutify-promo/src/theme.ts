@@ -45,6 +45,8 @@ export const theme = {
     archivo: "Archivo", // the Dental Defenders before/after (the site's own type)
     figtree: "Figtree", // body copy in the Dental Defenders chat
     comic: "Bangers", // comic accents (Dental Defenders)
+    vazir: "Vazirmatn, VazirmatnLatin", // Persian (Salon De Miel), the site's own type
+    forum: "Forum", // the Salon De Miel wordmark
   },
   // THE easing curves. Linear is forbidden.
   ease: {

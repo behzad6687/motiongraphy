@@ -1479,7 +1479,66 @@ def inside(total=34.9, worlds=(0.0, 3.0, 6.03, 10.93, 15.83, 20.73, 25.63), end=
     print("wrote", name)
 
 
+
+def honey(total=24.5, stages=(3.2, 5.8, 8.4, 11.0, 13.6), care=16.2, cta=20.2, name="miel-healing.wav"):
+    """Salon De Miel, lip and eyeliner healing reel: warm and light, 90 bpm.
+    Felt piano and a soft pad from the start, a gentle beat from the first
+    stage, a bell chime on every stage, a lift into the care tips and a warm
+    open chord with a soft boom under Sara's card."""
+    bpm = 90
+    beat = 60 / bpm
+    bar = 4 * beat
+    s8 = beat / 2
+    g.RNG = np.random.default_rng(514)
+    buf = np.zeros((2, int(total * SR)))
+    prog = [
+        (45, [57, 60, 64, 69], [69, 72, 76, 79]),  # Am
+        (41, [57, 60, 65, 69], [65, 69, 72, 77]),  # F
+        (48, [55, 60, 64, 67], [67, 72, 76, 79]),  # C
+        (43, [55, 59, 62, 67], [67, 71, 74, 79]),  # G
+    ]
+    first = stages[0]
+    for b in range(int(np.ceil(total / bar))):
+        root, pad, arp = prog[b % 4]
+        t0 = b * bar
+        if t0 >= total:
+            break
+        place(buf, g.pad_chord(pad, bar + 0.5, bright=1100 + (500 if t0 >= cta else 0)), t0, 0.32)
+        for i in range(8):
+            at = t0 + i * s8
+            if at >= total - 1.2:
+                break
+            if at < first and i % 2:
+                continue
+            place(buf, soft_piano(arp[[0, 1, 2, 3, 2, 1, 0, 2][i]], 1.2, bright=2400), at, 0.2, pan=-0.3 + 0.6 * (i % 4) / 3)
+        for k in range(4):
+            at = t0 + k * beat
+            if at < first or at >= total - 1.5:
+                continue
+            place(buf, g.kick(0.3, 110, 45, punch=0.5), at, 0.32 if k in (0, 2) else 0.0)
+            place(buf, shaker(0.08), at + beat / 2, 0.2, pan=0.25)
+            if k in (1, 3):
+                place(buf, rim(0.1), at, 0.16, pan=-0.1)
+            place(buf, g.bass_note(root - 12, beat * 0.6, cutoff=500), at, 0.32)
+    for i, t in enumerate(stages):
+        place(buf, bell(84 + (0, 2, 4, 7, 9)[i], 1.6), t, 0.22, pan=0.2)
+    place(buf, g.riser(1.0) * 0.18, care - 1.0, 0.5)
+    place(buf, bell(88, 1.8), care, 0.2)
+    place(buf, g.pad_chord([45, 57, 64, 69, 72, 76], total - cta, bright=2200), cta, 0.6)
+    place(buf, boom(2.2), cta, 0.35)
+    place(buf, bell(93, 2.2), cta + 0.1, 0.2)
+    buf = reverb(buf, 0.3)
+    buf = hp(buf, 35)
+    buf = np.tanh(buf * 1.25) / np.tanh(1.25)
+    fo = int(1.4 * SR)
+    buf[:, -fo:] *= np.linspace(1, 0, fo)
+    write_wav(OUT / name, buf, -1.5)
+    print("wrote", name)
+
+
 PRESETS = {
+    # Salon De Miel: lip and eyeliner healing reel
+    "honey": honey,
     # the eSolutify brand one-take (dive into the e)
     "inside": inside,
     # the AI receptionist one-take (dive into the call)

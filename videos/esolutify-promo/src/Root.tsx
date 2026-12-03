@@ -47,6 +47,11 @@ import {
   OneTakeBrandThumb,
 } from "./portfolio/reels/OneTakeBrand";
 import {
+  MIEL_HEALING_DURATION,
+  MielHealingReel,
+  MielHealingThumb,
+} from "./clients/salondemiel/HealingReel";
+import {
   DEMO_REEL_PC_DURATION,
   DemoReelPC,
   DemoReelPCThumb,
@@ -509,6 +514,22 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Thumb-OneTake-brand"
           component={OneTakeBrandThumb}
+          durationInFrames={1}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Miel-healing"
+          component={MielHealingReel}
+          durationInFrames={MIEL_HEALING_DURATION}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Thumb-Miel-healing"
+          component={MielHealingThumb}
           durationInFrames={1}
           fps={30}
           width={1080}

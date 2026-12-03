@@ -1290,6 +1290,40 @@ Comment DEMO for a free website demo. You only pay if you love it.
 
 **Alt text:** "One continuous shot. At night a woman sprints across a glossy plaza toward a giant red 3D letter e inside a speech bubble, the eSolutify logo, and dives through its glowing centre. She runs up a staircase of floating website sections (Websites people explore), glides through a tunnel of glowing sound waves and chat bubbles (Every call and chat answered), bursts out over a sunset city map and slides down a giant red map pin (Found first on the map), floats up among giant social media posts and red hearts (Seen where people scroll), lands on a huge phone screen where a star app icon opens like a door (Right in their pocket), and steps out at a sunny resort pool, relaxing on a float as notifications pop from her phone (Your business, running. You, off the clock). The end card reads: Everything your business needs. In one place. Websites, AI receptionist, chatbots, local SEO, ads, social, apps. eSolutify. Free website demo, pay only if you love it. Comment DEMO."
 
+## 24. Client: Salon De Miel, lip and eyeliner healing day by day (Persian, 24s)
+
+**Video:** `renders/clients/salondemiel/lip-eyeliner-healing-reel-fa.mp4` (9:16, no voice, Persian on-screen text; music `public/audio/miel-healing.wav`, `scripts/gen_story_music.py honey`, a soft bell on each stage)
+**Thumbnail / Reel cover:** `renders/clients/salondemiel/lip-eyeliner-healing-reel-fa-thumbnail.jpg`
+**Composition:** `src/clients/salondemiel/HealingReel.tsx` (`Miel-healing`, `Thumb-Miel-healing`)
+**Source:** salondemiel.com/fa/tatoo-lab-va-khat-cheshm-daem-rooz-be-rooz (every line is from the article; the brand's own colours, emblem and fonts)
+
+What it shows: the hook "تاتو لب بعد از یک هفته کم‌رنگ شد؟ در بیشتر موارد، کاملاً طبیعی است." over a photo of a lip tattoo session; then the healing timeline in five stages (روز ۱ و ۲، روز ۳ تا ۷، روز ۷ تا ۱۴، هفته‌ی ۳ تا ۶، هفته‌ی ۴ تا ۶), with a drawn lip and eyeliner changing colour at each stage (dark and swollen, flaking, pale and chalky, the colour returning, the touch-up) and one line from the article per stage; three aftercare tips (don't pick the flakes, at least 10 days no sun or swimming, a menthol-free unscented balm then SPF 30 for lips); and Sara's card: Salon De Miel, Greenfield Park, call or text (514) 834-4953, services in French, English and Persian.
+
+**Caption (Persian)**
+
+```
+تاتو لب بعد از یک هفته کم‌رنگ شد؟ 💋
+در بیشتر موارد، کاملاً طبیعی است.
+
+روند بهبود تاتو لب و خط چشم دائم، روز به روز:
+روز ۱ و ۲: رنگ تیره و کمی ورم
+روز ۳ تا ۷: پوسته‌های نازک (پوسته‌ها را نکنید)
+روز ۷ تا ۱۴: مرحله‌ی محو شدن
+هفته‌ی ۳ تا ۶: رنگ کم‌کم برمی‌گردد
+هفته‌ی ۴ تا ۶: جلسه‌ی ترمیم
+
+باردار هستید، شیر می‌دهید، تبخال دارید یا دارو مصرف می‌کنید؟ در جلسه‌ی مشاوره درباره‌اش صحبت می‌کنیم، و برای هر سؤال مربوط به سلامت با پزشکتان مشورت کنید.
+
+برای سؤال یا گرفتن نوبت، به سارا زنگ بزنید یا پیامک بدهید: (514) 834-4953
+Salon De Miel، گرینفیلد پارک · خدمات به فرانسوی، انگلیسی و فارسی
+
+#آرایش_دائم #تاتو_لب #خط_چشم_دائم #مونترال #SalonDeMiel
+```
+
+**Alt text (Persian):** "ریلز آموزشی Salon De Miel درباره‌ی روند بهبود تاتو لب و خط چشم دائم. اول عکسی از جلسه‌ی تاتو لب و این سؤال: تاتو لب بعد از یک هفته کم‌رنگ شد؟ در بیشتر موارد، کاملاً طبیعی است. بعد یک خط زمانی پنج مرحله‌ای با تصویر یک لب و یک خط چشم که رنگشان در هر مرحله عوض می‌شود: روز ۱ و ۲ تیره و کمی متورم، روز ۳ تا ۷ پوسته‌ریزی، روز ۷ تا ۱۴ کم‌رنگ و گچی یعنی مرحله‌ی محو شدن، هفته‌ی ۳ تا ۶ برگشت رنگ، و هفته‌ی ۴ تا ۶ جلسه‌ی ترمیم. سپس سه نکته‌ی مراقبتی: پوسته‌ها را نکنید، دست‌کم ۱۰ روز نه آفتاب نه شنا، و برای لب بالم بدون منتول و عطر و بعد SPF ۳۰. در پایان لوگوی Salon De Miel، سارا لاری، گرینفیلد پارک، و شماره‌ی (514) 834-4953 برای تماس یا پیامک."
+
+**Alt text (English):** "An educational Reel from Salon De Miel, in Persian, on how lip tattoos and permanent eyeliner heal. It opens on a photo of a lip tattoo session and the question: lip tattoo faded after a week? In most cases, that's normal. A five-stage timeline follows, with a drawn lip and eyeliner changing colour at each stage: days 1 to 2 dark and a little swollen, days 3 to 7 flaking, days 7 to 14 pale and chalky (the fade phase), weeks 3 to 6 the colour returns, weeks 4 to 6 the touch-up session. Then three aftercare tips: don't pick the flakes, no sun or swimming for at least 10 days, and for lips a menthol-free, unscented balm, then SPF 30. It ends on the Salon De Miel logo, Sara Lari, Greenfield Park, and (514) 834-4953 to call or text."
+
 ## Posting order
 
 1. YouTube main promo first, so the Shorts can link to it as the related video.

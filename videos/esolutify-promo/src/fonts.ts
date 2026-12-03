@@ -91,3 +91,20 @@ loadFont({
   url: staticFile("fonts/Bangers-Regular.woff2"),
   weight: "400",
 });
+// Vazirmatn (Arabic-script and Latin subsets) and Forum (SIL OFL): Salon De
+// Miel, the fonts its own site serves.
+loadFont({
+  family: "Vazirmatn",
+  url: staticFile("fonts/Vazirmatn-Arabic.woff2"),
+  weight: "400 700",
+});
+loadFont({
+  family: "VazirmatnLatin",
+  url: staticFile("fonts/Vazirmatn-Latin.woff2"),
+  weight: "400 700",
+});
+loadFont({
+  family: theme.fonts.forum,
+  url: staticFile("fonts/Forum-Regular.woff2"),
+  weight: "400",
+});
